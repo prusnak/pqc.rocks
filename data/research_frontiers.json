@@ -1,0 +1,143 @@
+{
+  "shrincsVariants": [
+    {
+      "id": "shrincs-b",
+      "name": "SHRINCS-B",
+      "subtitle": "Compact Bitcoin Profile (w=256)",
+      "pk": "32 B",
+      "statefulSig": "324 B (q=1, +16 B/reuse)",
+      "statelessSig": "~5,777 B fallback",
+      "hwwTime": "21.75 – 42.83 s",
+      "focus": "Minimizes on-chain witness bytes for Bitcoin L1 using large Winternitz chains (w=256) in an unbalanced UXMSS tree. Best block-space efficiency, moderate keygen/signing work on hardware wallets."
+    },
+    {
+      "id": "shrincs-bip",
+      "name": "SHRINCS (shrincs-bip)",
+      "subtitle": "Draft Bitcoin BIP Specification",
+      "pk": "48 B",
+      "statefulSig": "548 B min (+16 B/reuse)",
+      "statelessSig": "5,777 B fallback (-26% vs SLH-DSA)",
+      "hwwTime": "~22–43 s (stateful class)",
+      "focus": "Formal specification targeting NIST Category 1 using SHA-256 only. Worst-case stateless verification costs 2,792 SHA-256 compressions — 4x–16x faster per byte than BIP-340 Schnorr with SHA-NI."
+    },
+    {
+      "id": "shrincs-l",
+      "name": "SHRINCS-L",
+      "subtitle": "Liquid / Simplicity Profile (w=16)",
+      "pk": "32 B",
+      "statefulSig": "1,092 B",
+      "statelessSig": "4,396 B fallback",
+      "hwwTime": "3.01 – 8.04 s (no OG) | 226–573 s (OG)",
+      "focus": "Tuned with w=16 for low verification cost inside Simplicity smart contracts. Verified live on Liquid mainnet via BlockstreamResearch/shrincs-simplicity-verifier."
+    },
+    {
+      "id": "shrincs-plus",
+      "name": "SHRINCS+ (shrincspl.us)",
+      "subtitle": "Blockstream x sig.golf Challenge (Dec 2026)",
+      "pk": "Target <= 48 B",
+      "statefulSig": "Beating 548 B baseline",
+      "statelessSig": "Beating 5,777 B baseline",
+      "hwwTime": "Budget-constrained",
+      "focus": "Public automated research loop (with Yukon / sig.golf) inviting AI agents and cryptographers to submit smaller Bitcoin-compatible hash-based schemes backed by machine-checked Lean proofs (127-bit security)."
+    }
+  ],
+  "statelessProgression": [
+    {
+      "name": "SLH-DSA-SHA2-128s (NIST FIPS 205)",
+      "bytes": 7856,
+      "delta": "Baseline (100%)",
+      "budget": "1x (2^64 sig cap)",
+      "accent": "slate",
+      "note": "Official NIST stateless standard"
+    },
+    {
+      "name": "SHRINCS Draft BIP Stateless Fallback",
+      "bytes": 5777,
+      "delta": "-26%",
+      "budget": "1x (2^40-class cap)",
+      "accent": "amber",
+      "note": "Recovery path inside shrincs-bip"
+    },
+    {
+      "name": "SPHINCS+ (Bitcoin 2^40 Variant)",
+      "bytes": 4396,
+      "delta": "-44%",
+      "budget": "1x (2^40 sig cap)",
+      "accent": "amber",
+      "note": "Also matches shrincs-l stateless (4,396 B); tuned sets reach ~4,036 B"
+    },
+    {
+      "name": "BGS-CC (Guarded Sharing DAG FTS)",
+      "bytes": 3605,
+      "delta": "-54%",
+      "budget": "1x signing budget",
+      "accent": "sky",
+      "note": "Prior best stateless FTS benchmark"
+    },
+    {
+      "name": "Bram Cohen Layered-Ring FTS (1x)",
+      "bytes": 3429,
+      "delta": "-56%",
+      "budget": "1x signing budget",
+      "accent": "emerald",
+      "note": "5% smaller than BGS-CC at identical signing work"
+    },
+    {
+      "name": "Bram Cohen Layered-Ring FTS (8x)",
+      "bytes": 2561,
+      "delta": "-67%",
+      "budget": "8x signing budget",
+      "accent": "emerald",
+      "note": "Approaches ML-DSA-44 signature size (2,420 B) with pure SHA-256 assumptions"
+    }
+  ],
+  "bitcoinIntegration": [
+    {
+      "id": "bip-360",
+      "badge": "Output Container",
+      "title": "BIP-360: P2MR (Pay-to-Merkle-Root)",
+      "status": "Merged in BIPs Repo (Draft)",
+      "summary": "Formerly P2QRH / P2TSH. Removes Taproot's quantum-vulnerable elliptic-curve key-path spend so outputs commit exclusively to a script Merkle root.",
+      "details": [
+        "Mitigates long-exposure quantum attacks against resting UTXOs whose public keys would otherwise sit exposed on-chain.",
+        "Does not add a post-quantum signature algorithm by itself — it provides the quantum-safe output container where future PQ verification opcodes live.",
+        "Short-exposure (mempool) attacks while a transaction awaits confirmation still require a PQ signature opcode."
+      ]
+    },
+    {
+      "id": "op-checkshrincs",
+      "badge": "Script Verification",
+      "title": "OP_CHECKSHRINCS & Native PQ Opcodes",
+      "status": "Proposal / Draft BIP",
+      "summary": "Proposed Bitcoin Script opcode sketch (Jonas Nick / Blockstream Research) for native on-chain verification of SHRINCS or optimized hash-based signatures.",
+      "details": [
+        "Relies exclusively on SHA-256 — the same cryptographic primitive Bitcoin already trusts for Proof-of-Work and Merkle commitments.",
+        "Worst-case SHRINCS verification (2,792 SHA-256 compressions) runs 4x–16x faster per byte than BIP-340 Schnorr on SHA-NI CPUs.",
+        "Could adopt breakthroughs from shrincspl.us and Bram Cohen's Layered-Ring FTS to shrink the stateless fallback path further before soft-fork lock-in."
+      ]
+    },
+    {
+      "id": "liquid-simplicity",
+      "badge": "Production Testbed",
+      "title": "Simplicity on Liquid Mainnet",
+      "status": "Live Verified Demo",
+      "summary": "Blockstream demonstrated live on-chain verification of SHRINCS-L signatures using Simplicity smart contracts on the Liquid sidechain mainnet.",
+      "details": [
+        "Proves hash-based PQ transaction authorization works on a Bitcoin-derived UTXO ledger today without waiting for Bitcoin L1 soft forks.",
+        "Directly motivated the SHRINCS-L (w=16, 1,092 B stateful / 4,396 B stateless) parameter set to optimize script execution cost."
+      ]
+    },
+    {
+      "id": "hash-vs-lattice",
+      "badge": "Design Trade-off",
+      "title": "Why Bitcoin Favors Hash-Based Over Lattices",
+      "status": "Active Consensus Debate",
+      "summary": "Hash-based schemes trade slower hardware-wallet signing and larger stateless fallbacks for decades-old SHA-256 assumptions and clean constant-time code.",
+      "details": [
+        "ML-DSA-44 (FIPS 204): ultra-fast signing (<0.5 s HWW, 0.28 ms CPU) and pure integer math, but 3,732 B combined PK+Sig and newer Module-LWE assumptions.",
+        "FN-DSA-512 (Falcon): compact (~1,563 B PK+Sig) and blazingly fast verify (~40 us), but 53-bit floating-point FFT sampling is notoriously fragile against hardware wallet side-channel attacks.",
+        "Hash-based (SHRINCS / Layered-Ring / SLH-DSA): zero new algebraic assumptions, tiny 32–48 B public keys, trivial constant-time implementation, and shrinking rapidly via 2026 research."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "pqc-rocks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "State of Post-Quantum Cryptography for Bitcoin — single-page reference hosted on pqc.rocks",
+  "type": "module",
+  "scripts": {
+    "build:html": "node src/build.mjs",
+    "build:css": "tailwindcss -i src/input.css -o styles.css --minify",
+    "build": "npm run build:html && npm run build:css",
+    "check": "node src/build.mjs --check",
+    "serve": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

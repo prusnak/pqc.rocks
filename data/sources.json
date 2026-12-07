@@ -1,0 +1,146 @@
+[
+  {
+    "id": "x-blockstream-shrincspl",
+    "category": "x-post",
+    "title": "Blockstream X Post — SHRINCS+ / shrincspl.us Announcement",
+    "author": "@Blockstream",
+    "date": "2026-12",
+    "url": "https://x.com/Blockstream/status/2129737802254520649",
+    "summary": "Announcement of the shrincspl.us (SHRINCS+) public optimization challenge with sig.golf to further shrink Bitcoin-compatible hash-based post-quantum signatures."
+  },
+  {
+    "id": "x-blockstream-hww",
+    "category": "x-post",
+    "title": "Blockstream X Post — Hardware Wallet PQ Benchmarks",
+    "author": "@Blockstream",
+    "date": "2026-08",
+    "url": "https://x.com/Blockstream/status/2091844964128883055",
+    "summary": "Summary thread of Blockstream Research's post-quantum signature generation benchmarks across Jade Plus, Trezor, Ledger, and BitBox02 hardware wallets."
+  },
+  {
+    "id": "x-bramcohen-ring",
+    "category": "x-post",
+    "title": "Bram Cohen X Post — Layered-Ring Few-Time Signatures",
+    "author": "@bramcohen",
+    "date": "2026-12",
+    "url": "https://x.com/bramcohen/status/2129679722837930235",
+    "summary": "Release of A Layered-Ring Few-Time Signature for Stateless Hash-Based Signatures achieving 3,429 B at 1x signing budget and 2,561 B at 8x budget."
+  },
+  {
+    "id": "blockstream-hww-blog",
+    "category": "blog",
+    "title": "Are hardware wallets ready to produce post-quantum signatures?",
+    "author": "Blockstream Research",
+    "date": "2026-08-19",
+    "url": "https://blog.blockstream.com/are-hardware-wallets-ready-to-produce-post-quantum-signatures/",
+    "summary": "Full benchmark report measuring SLH-DSA-128s, SPHINCS+ (2^40), UXMSS (SHRINCS-B), UXMSS (SHRINCS-L w/ and w/o overgrinding), and XMSS across Jade Plus, Trezor, Ledger, and BitBox02."
+  },
+  {
+    "id": "blockstream-shrincs-324",
+    "category": "blog",
+    "title": "SHRINCS: 324-byte stateful post-quantum signatures with static backups",
+    "author": "Blockstream Research (Jonas Nick & Mikhail Kudinov)",
+    "date": "2025-12",
+    "url": "https://blog.blockstream.com/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/",
+    "summary": "Introduces SHRINCS's hybrid dual-path design pairing compact stateful unbalanced XMSS signatures with a stateless SPHINCS+-style recovery path."
+  },
+  {
+    "id": "blockstream-shrincspl-blog",
+    "category": "blog",
+    "title": "shrincspl.us: Help Shrink Bitcoin's Post-Quantum Signatures",
+    "author": "Blockstream Research x Yukon (sig.golf)",
+    "date": "2026-12-03",
+    "url": "https://blog.blockstream.com/shrincspl-us-challenge/",
+    "summary": "Details the SHRINCS+ automated optimization platform, Bitcoin-specific verification constraints, Lean formal proof checks, and public leaderboard."
+  },
+  {
+    "id": "shrincspl-site",
+    "category": "challenge",
+    "title": "shrincspl.us — Bitcoin Hash-Based Signature Optimization Leaderboard",
+    "author": "Blockstream Research & sig.golf",
+    "date": "2026-12",
+    "url": "https://shrincspl.us/",
+    "summary": "Live competition platform using the sig.golf autoresearch loop for human-guided AI agents and cryptographers to minimize Bitcoin PQ signature sizes."
+  },
+  {
+    "id": "eprint-2025-2203",
+    "category": "paper",
+    "title": "Hash-based Signature Schemes for Bitcoin (IACR ePrint 2025/2203)",
+    "author": "Mikhail Kudinov & Jonas Nick",
+    "date": "2025-12",
+    "url": "https://eprint.iacr.org/2025/2203",
+    "summary": "Foundational academic paper introducing SHRINCS, UXMSS/WOTS+C constructions, and SHA-256 security analysis tailored to Bitcoin."
+  },
+  {
+    "id": "bramcohen-repo",
+    "category": "repo",
+    "title": "bramcohen/layered-ring-hash-signatures (ring-fts.pdf + analysis)",
+    "author": "Bram Cohen",
+    "date": "2026-12",
+    "url": "https://github.com/bramcohen/layered-ring-hash-signatures",
+    "summary": "Paper LaTeX source (paper/ring-fts.pdf) and Python coverage/parameter search scripts demonstrating 3,429 B (1x) and 2,561 B (8x) stateless FTS signatures."
+  },
+  {
+    "id": "shrincs-bip",
+    "category": "repo",
+    "title": "SHRINCS/shrincs-bip — Draft Specification (SHRINCS.md)",
+    "author": "SHRINCS Contributors",
+    "date": "2026",
+    "url": "https://github.com/SHRINCS/shrincs-bip",
+    "summary": "Draft BIP specification defining 48 B public keys, 548 B minimum stateful signatures, 5,777 B stateless fallback signatures, and 2,792 max SHA-256 verification compressions."
+  },
+  {
+    "id": "shrincs-cpp",
+    "category": "repo",
+    "title": "BlockstreamResearch/shrincs-cpp",
+    "author": "Blockstream Research",
+    "date": "2026",
+    "url": "https://github.com/BlockstreamResearch/shrincs-cpp",
+    "summary": "C++ library implementation (libshrincs.a) and native CPU benchmark suite for evaluating SHRINCS stateful and stateless operations."
+  },
+  {
+    "id": "shrincs-simplicity",
+    "category": "repo",
+    "title": "BlockstreamResearch/shrincs-simplicity-verifier",
+    "author": "Blockstream Research",
+    "date": "2026",
+    "url": "https://github.com/BlockstreamResearch/shrincs-simplicity-verifier",
+    "summary": "Simplicity smart contract verifier (.simf) used to verify SHRINCS-L signatures live on the Liquid Network mainnet."
+  },
+  {
+    "id": "bip-360",
+    "category": "standard",
+    "title": "BIP-360: Pay-to-Merkle-Root (P2MR)",
+    "author": "Bitcoin BIP Contributors",
+    "date": "2026",
+    "url": "https://bip360.org/",
+    "summary": "Bitcoin Improvement Proposal introducing a script-only Merkle root output type (formerly P2QRH) to remove quantum-vulnerable Taproot key-path exposure."
+  },
+  {
+    "id": "nist-fips-205",
+    "category": "standard",
+    "title": "NIST FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+    "author": "NIST",
+    "date": "2024-08",
+    "url": "https://csrc.nist.gov/pubs/fips/205/final",
+    "summary": "Official standardization of SPHINCS+ (SLH-DSA-SHA2-128s at 7,856 B and SLH-DSA-SHA2-128f at 17,088 B)."
+  },
+  {
+    "id": "nist-fips-204",
+    "category": "standard",
+    "title": "NIST FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)",
+    "author": "NIST",
+    "date": "2024-08",
+    "url": "https://csrc.nist.gov/pubs/fips/204/final",
+    "summary": "Official standardization of CRYSTALS-Dilithium (ML-DSA-44: 1,312 B PK, 2,420 B signature)."
+  },
+  {
+    "id": "nist-fips-206",
+    "category": "standard",
+    "title": "NIST FIPS 206 (Draft): FFT over NTRU-Lattice-Based Digital Signature (FN-DSA / Falcon)",
+    "author": "NIST / Falcon Team",
+    "date": "2024–2026",
+    "url": "https://falcon-sign.info/",
+    "summary": "NTRU lattice signature specification (FN-DSA-512: 897 B PK, ~666 B average signature)."
+  }
+]

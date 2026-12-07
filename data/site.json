@@ -1,0 +1,69 @@
+{
+  "domain": "pqc.rocks",
+  "url": "https://pqc.rocks",
+  "title": "pqc.rocks — Post-Quantum Cryptography for Bitcoin",
+  "tagline": "Mapping the state of post-quantum signature schemes for Bitcoin integration — key sizes, key generation, signing & verification speeds on desktop CPUs and hardware wallets.",
+  "lastUpdated": "2026-12-07",
+  "bitcoinModel": {
+    "blockWeightLimit": 4000000,
+    "blockVBytes": 1000000,
+    "blockIntervalSeconds": 600,
+    "nonWitnessBaseBytes": 137.5,
+    "p2trKeyPathWitnessBytes": 66,
+    "p2mrSingleLeafOverheadBytes": 40,
+    "witnessDiscountFactor": 4,
+    "formulaNote": "1-in-2-out SegWit transaction: 137 B non-witness base + 0.5 vB marker/flag + witness bytes / 4. P2TR key-path uses 66 B witness (154 vB). P2MR (BIP-360) single-leaf PQ spend assumes 40 B witness framing (33 B control block + script opcodes/lengths) + PubKey + Signature."
+  },
+  "highlights": [
+    {
+      "label": "SHRINCS Stateful Floor",
+      "metric": "324 – 548 B",
+      "accent": "amber",
+      "detail": "SHRINCS-B (324 B at q=1) and shrincs-bip (548 B) slash witness size ~93% vs. NIST SLH-DSA-128s (7,856 B), keeping Bitcoin capacity near ~2x impact instead of ~14x."
+    },
+    {
+      "label": "Stateless Hash Frontier",
+      "metric": "2,561 B",
+      "accent": "emerald",
+      "detail": "Bram Cohen's Layered-Ring FTS (Dec 2026) shrinks stateless hash signatures to 3,429 B at 1x signing budget and 2,561 B at 8x budget, outperforming BGS-CC (3,605 B)."
+    },
+    {
+      "label": "Hardware Wallet Reality",
+      "metric": "22 – 43 s",
+      "accent": "sky",
+      "detail": "Blockstream's Aug 2026 tests across Jade Plus, Trezor, Ledger & BitBox02 proved existing devices can generate UXMSS (SHRINCS-B) signatures without new silicon."
+    },
+    {
+      "label": "Open Optimization Loop",
+      "metric": "shrincspl.us",
+      "accent": "violet",
+      "detail": "Blockstream Research and sig.golf launched SHRINCS+ (Dec 2026): an AI-and-human leaderboard using machine-checked Lean proofs to compress Bitcoin hash signatures further."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "UXMSS / FXMSS",
+      "definition": "Unbalanced (or Flexible) eXtended Merkle Signature Scheme. Places early one-time keys near the top of an asymmetric Merkle tree so first-use signatures need tiny authentication paths (starting at 324–548 B in SHRINCS), growing by ~16 B per key reuse."
+    },
+    {
+      "term": "WOTS+C",
+      "definition": "Winternitz One-Time Signature with Compression/Grinding. Encodes message digests into hash chains of length w (e.g., w=256 in SHRINCS-B for tiny signatures, w=16 in SHRINCS-L for lower script verification cost) and eliminates explicit checksum chains by grinding the digest."
+    },
+    {
+      "term": "Overgrinding",
+      "definition": "Spending extra hash work during signing (e.g., s_wn = 140 in SHRINCS-L) to shrink on-chain signature size or verification cost. Cuts verifier load for Bitcoin Script / Simplicity at the expense of dramatically longer hardware wallet signing times (226–573 s vs. 3–8 s)."
+    },
+    {
+      "term": "FTS (Few-Time Signature)",
+      "definition": "The bottom layer of stateless hash-based schemes (FORS in SLH-DSA/SPHINCS+, BGS-CC in guarded-sharing DAGs, or Bram Cohen's Layered-Ring FTS). Compressing the FTS layer directly shrinks stateless PQ signatures."
+    },
+    {
+      "term": "P2MR (BIP-360)",
+      "definition": "Pay-to-Merkle-Root (formerly P2QRH). A Taproot-like Bitcoin output type that removes the quantum-vulnerable elliptic-curve key-path spend, committing only to a script Merkle root to eliminate long-exposure quantum risk."
+    },
+    {
+      "term": "SegWit Witness Discount",
+      "definition": "Bitcoin consensus weighs witness data (signatures, public keys in Tapscript/P2MR, control blocks) at 1 weight unit (0.25 vB) per byte versus 4 WU (1 vB) for non-witness transaction data, softening — though not eliminating — PQ signature bloat."
+    }
+  ]
+}

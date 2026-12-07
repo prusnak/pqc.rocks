@@ -1,0 +1,97 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../enhance.js";
+
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Progressive enhancement: controls that require JS stay hidden when JS is off */
+.js-only {
+  display: none !important;
+}
+html.js .js-only {
+  display: inline-flex !important;
+}
+html.js .js-only-block {
+  display: block !important;
+}
+.js-only-block {
+  display: none !important;
+}
+html.js .js-only-grid {
+  display: grid !important;
+}
+.js-only-grid {
+  display: none !important;
+}
+
+/* Subtle dot grid for hero background */
+.bg-tech-grid {
+  background-image: radial-gradient(rgba(100, 116, 139, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Sort indicator styling when JS enables sorting */
+th[data-sort-key] button {
+  cursor: pointer;
+}
+th[aria-sort="ascending"] .sort-indicator::after {
+  content: " ↑";
+}
+th[aria-sort="descending"] .sort-indicator::after {
+  content: " ↓";
+}
+th[aria-sort="none"] .sort-indicator::after {
+  content: " ↕";
+  opacity: 0.4;
+}
+
+/* Native details chevron rotation */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .details-chevron {
+  transform: rotate(90deg);
+}
+
+/* Clean print / PDF export support */
+@media print {
+  header, .no-print, .js-only, .js-only-block, .js-only-grid {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  section {
+    break-inside: avoid;
+  }
+}

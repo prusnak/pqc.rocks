@@ -1,0 +1,110 @@
+{
+  "studyTitle": "Blockstream Hardware Wallet PQ Benchmarks (August 19, 2026)",
+  "studySummary": "Blockstream Research ran reference C hash-based post-quantum signature implementations directly on four mainstream hardware wallet families — Blockstream Jade (Jade Plus), Trezor (Safe series), Ledger, and BitBox02 (Nova) — proving existing embedded microcontrollers can sign post-quantum Bitcoin transactions without new silicon.",
+  "sourceId": "blockstream-hww-blog",
+  "tweetSourceId": "x-blockstream-hww",
+  "benchmarks": [
+    {
+      "id": "shrincs-l-no-og",
+      "scheme": "UXMSS (SHRINCS-L) — No Overgrinding",
+      "sigSize": "1,092 B",
+      "minSec": 3.01,
+      "maxSec": 8.04,
+      "category": "stateful",
+      "note": "Fastest hash-based PQ result on hardware wallets; skips overgrinding at the cost of higher on-chain verification work."
+    },
+    {
+      "id": "shrincs-b",
+      "scheme": "UXMSS (SHRINCS-B, w=256)",
+      "sigSize": "324 B",
+      "minSec": 21.75,
+      "maxSec": 42.83,
+      "category": "stateful",
+      "note": "Ultra-compact Bitcoin stateful path."
+    },
+    {
+      "id": "sphincs-2p40",
+      "scheme": "SPHINCS+ (2^40 Bitcoin Variant)",
+      "sigSize": "~4,036–4,396 B",
+      "minSec": 43.28,
+      "maxSec": 94.98,
+      "category": "stateless",
+      "note": "Stateless signing with Bitcoin-reduced 2^40 signature budget; ~18–21% faster than standard SLH-DSA-128s."
+    },
+    {
+      "id": "slh-dsa-128s",
+      "scheme": "SLH-DSA-128s (NIST FIPS 205)",
+      "sigSize": "7,856 B",
+      "minSec": 52.85,
+      "maxSec": 120.12,
+      "category": "stateless",
+      "note": "Standardized NIST stateless scheme."
+    },
+    {
+      "id": "xmss-cold",
+      "scheme": "XMSS (Cold-Start, Uncached)",
+      "sigSize": "~2,500 B",
+      "minSec": 58.0,
+      "maxSec": 118.0,
+      "category": "stateful",
+      "note": "Cold-start timing recomputing Merkle tree nodes from scratch; persistent tree caching cuts subsequent signs sharply."
+    },
+    {
+      "id": "shrincs-l-og",
+      "scheme": "UXMSS (SHRINCS-L) — Overgrinding (s_wn=140)",
+      "sigSize": "1,092 B",
+      "minSec": 225.63,
+      "maxSec": 572.78,
+      "category": "stateful-heavy",
+      "note": "Heavy signer grinding (3.8–9.5 minutes) trades UX for drastically lower script verification cost on Liquid/Simplicity."
+    }
+  ],
+  "engineeringFactors": [
+    {
+      "title": "Cold-Start vs. Persistent Tree Caching",
+      "badge": "KeyGen & Sign",
+      "body": "Generating a stateful Merkle tree (UXMSS / XMSS) from scratch on a low-power MCU dominates runtime (22–118 s). Caching internal tree nodes in flash/PSRAM after keygen reduces repeat signing dramatically, but requires rollback-safe storage."
+    },
+    {
+      "title": "The Overgrinding Penalty (~70x)",
+      "badge": "Signer vs. Verifier",
+      "body": "Overgrinding searches for hashes that minimize Winternitz chain steps for on-chain verifiers. On SHRINCS-L, turning on s_wn=140 overgrinding jumps HWW latency from 3.01–8.04 s to 225.63–572.78 s — proving Bitcoin parameters must balance verifier CPU against hardware wallet UX."
+    },
+    {
+      "title": "Desktop SHA-NI vs. Embedded MCUs",
+      "badge": "100x–500x Gap",
+      "body": "Modern x86-64 / ARMv8 CPUs execute hardware-accelerated SHA-256 instructions (SHA-NI / ARMv8 Crypto) in milliseconds. Embedded wallet MCUs (ESP32, STM32, Secure Elements) hash in software or modest peripherals, creating a ~100x–500x signing gap versus desktops."
+    },
+    {
+      "title": "State Loss & Seed Recovery Safety",
+      "badge": "Wallet Architecture",
+      "body": "Pure stateful schemes (XMSS) fail catastrophically if a user restores a BIP-39 seed on a second hardware wallet and reuses an index. Hybrid designs like SHRINCS solve this by letting any restored wallet safely fall back to its stateless SPHINCS-style path."
+    }
+  ],
+  "devices": [
+    {
+      "name": "Blockstream Jade / Jade Plus",
+      "architecture": "ESP32-class MCU",
+      "status": "Benchmarked (Aug 2026)",
+      "details": "Clocked 21.75 s on UXMSS (SHRINCS-B, 324 B) and 52.85 s on SLH-DSA-128s — fastest end of the Blockstream HWW benchmark suite."
+    },
+    {
+      "name": "Trezor (Safe 3 / 5 / 7)",
+      "architecture": "STM32 MCU + Secure Element",
+      "status": "Benchmarked + PQ Boot (Safe 7)",
+      "details": "Included in Blockstream's hash-based PQ benchmarks. Trezor Safe 7 already ships with SLH-DSA-128 boardloader verification and ML-DSA-44 attestation, ready for PQ firmware updates once Bitcoin upgrades."
+    },
+    {
+      "name": "Ledger (Nano / Flex / Stax)",
+      "architecture": "ST33 Secure Element + Ledger OS",
+      "status": "Benchmarked + PQ SDK APIs",
+      "details": "Successfully ran hash-based PQ signing tests. Ledger OS already exposes experimental ML-KEM and ML-DSA APIs via signed firmware updates, with chip-level PQ accelerators on its future hardware roadmap."
+    },
+    {
+      "name": "BitBox02 / BitBox02 Nova",
+      "architecture": "ARM Cortex-M + ATECC/Optiga SE",
+      "status": "Benchmarked (Aug 2026)",
+      "details": "Demonstrated full ability to execute reference C hash-based PQ signature generation on existing embedded hardware without requiring a hardware swap."
+    }
+  ]
+}
