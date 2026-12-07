@@ -397,6 +397,72 @@
     "sourceIds": ["blockstream-hww-blog", "x-blockstream-hww", "eprint-2025-2203"]
   },
   {
+    "id": "faest-128f",
+    "name": "FAEST-128f v3 (AES / VOLE-in-the-Head)",
+    "shortName": "FAEST-128f v3",
+    "family": "symmetric-zk",
+    "familyLabel": "Symmetric ZK (AES)",
+    "stateModel": "Stateless",
+    "assumption": "AES-128 + Hash / VOLEitH",
+    "securityLevel": "NIST Cat 1 (~128-bit PQ)",
+    "pkBytes": 32,
+    "skBytes": 32,
+    "sigBytes": 5170,
+    "sigBytesLabel": "5,170 B (128s: 4,066 B)",
+    "fallbackSigBytes": null,
+    "fallbackLabel": "Inherent stateless",
+    "desktop": {
+      "keygen": "~0.0003 ms (286 ns)",
+      "sign": "~0.30 ms",
+      "verify": "~0.19 ms (188.5 us)",
+      "verifyNotes": "Localhost Ryzen 9 9950X3D (AES-NI/PCLMULQDQ): ~90–400x faster sign, ~2.9–3.3x slower verify vs. stateless SHRINCS (SHA-NI/AVX2)"
+    },
+    "hardwareWallet": {
+      "keygen": "Not yet benchmarked",
+      "sign": "Not yet benchmarked*",
+      "coldStartRangeSec": null,
+      "notes": "No MCU benchmarks yet; signing work is ~1.6x verify (proves 1 AES eval vs. ~1.7M SHA-256 calls for stateless SHRINCS), though VOLEitH verifier/RAM footprint needs embedded testing."
+    },
+    "status": "NIST Add. Sig. Round 3",
+    "bitcoinFit": "medium",
+    "highlight": false,
+    "summary": "Symmetric-key zero-knowledge signature proving knowledge of an AES-128 key via QuickSilver + VOLE-in-the-Head (NIST Additional Signatures Round 3). Avoids lattice assumptions, stays truly stateless with 32 B public keys, and signs ~90–400x faster than stateless SHRINCS, trading ~2.9–3.3x slower verification and higher verifier code complexity (~5x SPHINCS+).",
+    "sourceIds": ["lclhost-naest-blog", "lclhost-faest-bench", "delving-naest", "faest-spec-v3"]
+  },
+  {
+    "id": "naest",
+    "name": "NAEST (Nested FAEST — Watch-Only / Stealth)",
+    "shortName": "NAEST (2-AES Watch-Only*)",
+    "family": "symmetric-zk",
+    "familyLabel": "Symmetric ZK (AES)",
+    "stateModel": "Stateless",
+    "assumption": "AES-128 + Hash / VOLEitH",
+    "securityLevel": "NIST Cat 1 (proofs open)",
+    "pkBytes": 32,
+    "skBytes": 32,
+    "sigBytes": 7210,
+    "sigBytesLabel": "~7,210 B* (watch-only) / ~8,570 B* (stealth)",
+    "fallbackSigBytes": null,
+    "fallbackLabel": "Inherent stateless",
+    "desktop": {
+      "keygen": "~sub-ms* (nested AES)",
+      "sign": "~2x–3x FAEST-128f* (unbenchmarked)",
+      "verify": "~2x–3x FAEST-128f* (unbenchmarked)",
+      "verifyNotes": "Formula estimates from FAEST §3.1 (2-AES watch-only: 7,210 B*; 3-AES stealth: 8,570 B* + per-output PQ KEM ciphertext, e.g. 1,088 B ML-KEM-768)"
+    },
+    "hardwareWallet": {
+      "keygen": "Not yet benchmarked",
+      "sign": "Not yet benchmarked*",
+      "coldStartRangeSec": null,
+      "notes": "Design-stage proposal enabling offline signers + watch-only address derivation and stealth scanning without lattice signature verification in consensus; formal proofs and C/MCU code pending."
+    },
+    "status": "Research Proposal",
+    "bitcoinFit": "research",
+    "highlight": false,
+    "summary": "Localhost Research's Nov 2026 nested-AES extension of FAEST restoring BIP-32-style watch-only wallets (2-AES, ~7,210 B*) and reusable stealth addresses (3-AES, ~8,570 B* + KEM ciphertext) inside one symmetric-key proof. Incompatible with SHRINCS's 548 B stateful hybrid key format; formal security proofs and benchmarks remain future work.",
+    "sourceIds": ["lclhost-naest-blog", "delving-naest", "faest-spec-v3"]
+  },
+  {
     "id": "ml-dsa-44",
     "name": "ML-DSA-44 (FIPS 204 / Dilithium-2)",
     "shortName": "ML-DSA-44 (Lattice)",

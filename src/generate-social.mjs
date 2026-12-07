@@ -111,6 +111,8 @@ function familyBarColor(family) {
       return '#34d399';
     case 'stateful-hash':
       return '#fb7185';
+    case 'symmetric-zk':
+      return '#a78bfa';
     case 'lattice':
       return '#38bdf8';
     default:

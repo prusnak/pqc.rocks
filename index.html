@@ -81,7 +81,7 @@
             State of Post-Quantum Cryptography for Bitcoin
           </h1>
           <p class="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-            Mapping the state of post-quantum signature schemes for Bitcoin integration — key sizes, key generation, signing &amp; verification speeds on desktop CPUs and hardware wallets. Focused primarily on conservative <strong class="font-semibold text-slate-900 dark:text-white">SHA-256 hash-based signatures</strong> — including <strong>SHRINCS</strong>, <strong>SHRINCS+</strong>, <strong>UXMSS (SHRINCS-B &amp; SHRINCS-L)</strong>, <strong>SLH-DSA (SPHINCS+)</strong>, and <strong>Bram Cohen's Layered-Ring FTS</strong> — alongside lattice context and Bitcoin BIPs.
+            Mapping the state of post-quantum signature schemes for Bitcoin integration — key sizes, key generation, signing &amp; verification speeds on desktop CPUs and hardware wallets. Focused primarily on conservative <strong class="font-semibold text-slate-900 dark:text-white">SHA-256 hash-based signatures</strong> — including <strong>SHRINCS</strong>, <strong>SHRINCS+</strong>, <strong>UXMSS (SHRINCS-B &amp; SHRINCS-L)</strong>, <strong>SLH-DSA (SPHINCS+)</strong>, and <strong>Bram Cohen's Layered-Ring FTS</strong> — alongside symmetric-ZK (<strong>FAEST / NAEST</strong>), lattice context, and Bitcoin BIPs.
           </p>
         </div>
 
@@ -153,6 +153,7 @@
               <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span>SHRINCS</span>
               <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>Stateless Hash</span>
               <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span>Stateful Hash</span>
+              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-violet-600 dark:bg-violet-400"></span>Symmetric ZK (AES)</span>
               <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-sky-600 dark:bg-sky-400"></span>Lattice Context</span>
             </div>
           </div>
@@ -313,6 +314,34 @@
         </div>
 
         <div class="grid grid-cols-12 items-center gap-2 sm:gap-3 text-xs">
+          <div class="col-span-5 sm:col-span-4 truncate font-medium text-slate-800 dark:text-slate-200" title="FAEST-128f v3 (AES / VOLE-in-the-Head)">
+            FAEST-128f v3
+          </div>
+          <div class="col-span-5 sm:col-span-6">
+            <div class="h-3.5 w-full rounded-full bg-slate-100 dark:bg-slate-800/90 overflow-hidden">
+              <div class="h-full rounded-full bg-violet-600 dark:bg-violet-400" style="width: 78.0%"></div>
+            </div>
+          </div>
+          <div class="col-span-2 text-right font-mono text-[11px] sm:text-xs font-semibold text-slate-700 dark:text-slate-300">
+            5,202 B
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 items-center gap-2 sm:gap-3 text-xs">
+          <div class="col-span-5 sm:col-span-4 truncate font-medium text-slate-800 dark:text-slate-200" title="NAEST (Nested FAEST — Watch-Only / Stealth)">
+            NAEST (2-AES Watch-Only*)
+          </div>
+          <div class="col-span-5 sm:col-span-6">
+            <div class="h-3.5 w-full rounded-full bg-slate-100 dark:bg-slate-800/90 overflow-hidden">
+              <div class="h-full rounded-full bg-violet-600 dark:bg-violet-400" style="width: 83.9%"></div>
+            </div>
+          </div>
+          <div class="col-span-2 text-right font-mono text-[11px] sm:text-xs font-semibold text-slate-700 dark:text-slate-300">
+            7,242 B
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 items-center gap-2 sm:gap-3 text-xs">
           <div class="col-span-5 sm:col-span-4 truncate font-medium text-slate-800 dark:text-slate-200" title="SLH-DSA-SHA2-128s (FIPS 205 / SPHINCS+)">
             SLH-DSA-128s
           </div>
@@ -353,7 +382,7 @@
             Signature Sizes, KeyGen, Signing &amp; Verification Speeds
           </h2>
           <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 max-w-3xl">
-            Side-by-side metrics for Bitcoin's classical Taproot baseline, hash-based post-quantum candidates (SHRINCS family, Layered-Ring FTS, BGS-CC, SLH-DSA / SPHINCS+, XMSS), and standardized lattice schemes for context.
+            Side-by-side metrics for Bitcoin's classical Taproot baseline, hash-based post-quantum candidates (SHRINCS family, Layered-Ring FTS, BGS-CC, SLH-DSA / SPHINCS+, XMSS), symmetric-ZK AES schemes (FAEST-128f / NAEST), and standardized lattice schemes for context.
           </p>
         </div>
       </div>
@@ -363,7 +392,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter schemes by family">
             <button type="button" data-filter="all" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-900 text-white dark:bg-amber-500 dark:text-slate-950 transition-colors">
-              All (14)
+              All (16)
             </button>
             <button type="button" data-filter="shrincs" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors">
               SHRINCS Family
@@ -374,6 +403,9 @@
             <button type="button" data-filter="stateful-hash" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors">
               Stateful Hash-Based
             </button>
+            <button type="button" data-filter="symmetric-zk" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors">
+              Symmetric ZK (AES)
+            </button>
             <button type="button" data-filter="lattice-baseline" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors">
               Lattice &amp; Baseline
             </button>
@@ -383,7 +415,7 @@
             <input
               id="scheme-search"
               type="search"
-              placeholder="Filter schemes (e.g. SHRINCS, Bram, 128s)..."
+              placeholder="Filter schemes (e.g. SHRINCS, FAEST, Bram)..."
               class="w-60 sm:w-64 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none"
             />
           </div>
@@ -437,7 +469,7 @@
             data-hww="0.05">
           <td class="sticky left-0 z-10 py-3.5 pl-4 pr-3 align-top bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors border-r border-slate-100 dark:border-slate-800/80 min-w-[215px]">
             <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-              BIP-340 Schnorr (secp256k1)<a href="#src-shrincs-bip" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[12]</a>
+              BIP-340 Schnorr (secp256k1)<a href="#src-shrincs-bip" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[13]</a>
             </div>
             <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
               <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-slate-100 text-slate-700 ring-slate-300/70 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">
@@ -484,7 +516,7 @@
             data-hww="21.75">
           <td class="sticky left-0 z-10 py-3.5 pl-4 pr-3 align-top bg-amber-50 dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors border-r border-slate-100 dark:border-slate-800/80 min-w-[215px]">
             <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-              SHRINCS-B (UXMSS Stateful Path)<a href="#src-eprint-2025-2203" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[9]</a><a href="#src-blockstream-shrincs-324" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[6]</a><a href="#src-blockstream-hww-blog" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[5]</a><a href="#src-x-blockstream-hww" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[2]</a>
+              SHRINCS-B (UXMSS Stateful Path)<a href="#src-eprint-2025-2203" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[10]</a><a href="#src-blockstream-shrincs-324" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[6]</a><a href="#src-blockstream-hww-blog" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[5]</a><a href="#src-x-blockstream-hww" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[2]</a>
             </div>
             <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
               <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-amber-50 text-amber-800 ring-amber-300/80 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30">
@@ -531,7 +563,7 @@
             data-hww="22">
           <td class="sticky left-0 z-10 py-3.5 pl-4 pr-3 align-top bg-amber-50 dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors border-r border-slate-100 dark:border-slate-800/80 min-w-[215px]">
             <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-              SHRINCS (shrincs-bip Draft Spec)<a href="#src-shrincs-bip" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[12]</a><a href="#src-shrincs-cpp" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[13]</a><a href="#src-blockstream-shrincspl-blog" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[7]</a><a href="#src-x-blockstream-shrincspl" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[1]</a>
+              SHRINCS (shrincs-bip Draft Spec)<a href="#src-shrincs-bip" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[13]</a><a href="#src-shrincs-cpp" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[14]</a><a href="#src-blockstream-shrincspl-blog" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[7]</a><a href="#src-x-blockstream-shrincspl" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[1]</a>
             </div>
             <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
               <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-amber-50 text-amber-800 ring-amber-300/80 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30">
@@ -578,7 +610,7 @@
             data-hww="3.01">
           <td class="sticky left-0 z-10 py-3.5 pl-4 pr-3 align-top bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors border-r border-slate-100 dark:border-slate-800/80 min-w-[215px]">
             <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-              SHRINCS-L (Liquid / Simplicity Variant)<a href="#src-blockstream-hww-blog" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[5]</a><a href="#src-x-blockstream-hww" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[2]</a><a href="#src-shrincs-simplicity" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[14]</a>
+              SHRINCS-L (Liquid / Simplicity Variant)<a href="#src-blockstream-hww-blog" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[5]</a><a href="#src-x-blockstream-hww" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[2]</a><a href="#src-shrincs-simplicity" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[15]</a>
             </div>
             <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
               <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-amber-50 text-amber-800 ring-amber-300/80 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30">
@@ -625,7 +657,7 @@
             data-hww="">
           <td class="sticky left-0 z-10 py-3.5 pl-4 pr-3 align-top bg-amber-50 dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors border-r border-slate-100 dark:border-slate-800/80 min-w-[215px]">
             <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-              SHRINCS+ (shrincspl.us Challenge)<a href="#src-x-blockstream-shrincspl" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[1]</a><a href="#src-blockstream-shrincspl-blog" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[7]</a><a href="#src-shrincspl-site" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[8]</a>
+              SHRINCS+ (shrincspl.us Challenge)<a href="#src-x-blockstream-shrincspl" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[1]</a><a href="#src-blockstream-shrincspl-blog" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[7]</a><a href="#src-shrincspl-site" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[9]</a>
             </div>
             <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
               <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-amber-50 text-amber-800 ring-amber-300/80 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30">
@@ -671,7 +703,7 @@
             data-hww="">
           <td class="sticky left-0 z-10 py-3.5 pl-4 pr-3 align-top bg-amber-50 dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors border-r border-slate-100 dark:border-slate-800/80 min-w-[215px]">
             <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-              Layered-Ring FTS — 1x Budget (Bram Cohen)<a href="#src-x-bramcohen-ring" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[3]</a><a href="#src-bramcohen-repo" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[10]</a><a href="#src-x-bramcohen-ring-annotated" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[4]</a><a href="#src-ring-fts-annotated" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[11]</a>
+              Layered-Ring FTS — 1x Budget (Bram Cohen)<a href="#src-x-bramcohen-ring" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[3]</a><a href="#src-bramcohen-repo" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[11]</a><a href="#src-x-bramcohen-ring-annotated" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[4]</a><a href="#src-ring-fts-annotated" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[12]</a>
             </div>
             <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
               <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-emerald-50 text-emerald-800 ring-emerald-300/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30">
@@ -718,7 +750,7 @@
             data-hww="">
           <td class="sticky left-0 z-10 py-3.5 pl-4 pr-3 align-top bg-amber-50 dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors border-r border-slate-100 dark:border-slate-800/80 min-w-[215px]">
             <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-              Layered-Ring FTS — 8x Budget (Bram Cohen)<a href="#src-x-bramcohen-ring" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[3]</a><a href="#src-bramcohen-repo" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[10]</a><a href="#src-x-bramcohen-ring-annotated" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[4]</a><a href="#src-ring-fts-annotated" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[11]</a>
+              Layered-Ring FTS — 8x Budget (Bram Cohen)<a href="#src-x-bramcohen-ring" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[3]</a><a href="#src-bramcohen-repo" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[11]</a><a href="#src-x-bramcohen-ring-annotated" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[4]</a><a href="#src-ring-fts-annotated" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[12]</a>
             </div>
             <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
               <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-emerald-50 text-emerald-800 ring-emerald-300/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30">
@@ -765,7 +797,7 @@
             data-hww="">
           <td class="sticky left-0 z-10 py-3.5 pl-4 pr-3 align-top bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors border-r border-slate-100 dark:border-slate-800/80 min-w-[215px]">
             <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-              BGS-CC (Guarded Sharing DAG FTS)<a href="#src-bramcohen-repo" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[10]</a><a href="#src-x-bramcohen-ring" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[3]</a>
+              BGS-CC (Guarded Sharing DAG FTS)<a href="#src-bramcohen-repo" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[11]</a><a href="#src-x-bramcohen-ring" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[3]</a>
             </div>
             <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
               <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-emerald-50 text-emerald-800 ring-emerald-300/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30">
@@ -812,7 +844,7 @@
             data-hww="43.28">
           <td class="sticky left-0 z-10 py-3.5 pl-4 pr-3 align-top bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors border-r border-slate-100 dark:border-slate-800/80 min-w-[215px]">
             <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-              SPHINCS+ (Bitcoin 2^40 Variant)<a href="#src-blockstream-hww-blog" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[5]</a><a href="#src-x-blockstream-hww" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[2]</a><a href="#src-eprint-2025-2203" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[9]</a>
+              SPHINCS+ (Bitcoin 2^40 Variant)<a href="#src-blockstream-hww-blog" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[5]</a><a href="#src-x-blockstream-hww" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[2]</a><a href="#src-eprint-2025-2203" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[10]</a>
             </div>
             <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
               <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-emerald-50 text-emerald-800 ring-emerald-300/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30">
@@ -859,7 +891,7 @@
             data-hww="52.85">
           <td class="sticky left-0 z-10 py-3.5 pl-4 pr-3 align-top bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors border-r border-slate-100 dark:border-slate-800/80 min-w-[215px]">
             <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-              SLH-DSA-SHA2-128s (FIPS 205 / SPHINCS+)<a href="#src-nist-fips-205" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[18]</a><a href="#src-blockstream-hww-blog" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[5]</a><a href="#src-x-blockstream-hww" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[2]</a>
+              SLH-DSA-SHA2-128s (FIPS 205 / SPHINCS+)<a href="#src-nist-fips-205" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[21]</a><a href="#src-blockstream-hww-blog" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[5]</a><a href="#src-x-blockstream-hww" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[2]</a>
             </div>
             <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
               <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-emerald-50 text-emerald-800 ring-emerald-300/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30">
@@ -906,7 +938,7 @@
             data-hww="">
           <td class="sticky left-0 z-10 py-3.5 pl-4 pr-3 align-top bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors border-r border-slate-100 dark:border-slate-800/80 min-w-[215px]">
             <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-              SLH-DSA-SHA2-128f (FIPS 205 Fast)<a href="#src-nist-fips-205" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[18]</a>
+              SLH-DSA-SHA2-128f (FIPS 205 Fast)<a href="#src-nist-fips-205" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[21]</a>
             </div>
             <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
               <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-emerald-50 text-emerald-800 ring-emerald-300/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30">
@@ -953,7 +985,7 @@
             data-hww="58">
           <td class="sticky left-0 z-10 py-3.5 pl-4 pr-3 align-top bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors border-r border-slate-100 dark:border-slate-800/80 min-w-[215px]">
             <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-              XMSS (Pure Stateful Baseline)<a href="#src-blockstream-hww-blog" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[5]</a><a href="#src-x-blockstream-hww" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[2]</a><a href="#src-eprint-2025-2203" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[9]</a>
+              XMSS (Pure Stateful Baseline)<a href="#src-blockstream-hww-blog" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[5]</a><a href="#src-x-blockstream-hww" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[2]</a><a href="#src-eprint-2025-2203" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[10]</a>
             </div>
             <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
               <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-rose-50 text-rose-800 ring-rose-300/80 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/30">
@@ -991,6 +1023,100 @@
         </tr>
 
         <tr class="scheme-row group border-b border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors bg-white dark:bg-slate-900"
+            data-family="symmetric-zk"
+            data-name="faest-128f v3 (aes / vole-in-the-head)"
+            data-pk="32"
+            data-sig="5170"
+            data-total="5202"
+            data-vbytes="1448.00"
+            data-hww="">
+          <td class="sticky left-0 z-10 py-3.5 pl-4 pr-3 align-top bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors border-r border-slate-100 dark:border-slate-800/80 min-w-[215px]">
+            <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
+              FAEST-128f v3 (AES / VOLE-in-the-Head)<a href="#src-lclhost-naest-blog" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[8]</a><a href="#src-lclhost-faest-bench" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[16]</a><a href="#src-delving-naest" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[20]</a><a href="#src-faest-spec-v3" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[24]</a>
+            </div>
+            <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+              <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-violet-50 text-violet-800 ring-violet-300/80 dark:bg-violet-500/15 dark:text-violet-300 dark:ring-violet-500/30">
+                Symmetric ZK (AES)
+              </span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">NIST Add. Sig. Round 3</span>
+            </div>
+            <div class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+              Stateless · AES-128 + Hash / VOLEitH
+            </div>
+          </td>
+          <td class="px-3 py-3.5 align-top font-mono text-xs text-slate-800 dark:text-slate-200 whitespace-nowrap">
+            <div>32 B</div>
+            <div class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">SK: 32 B</div>
+          </td>
+          <td class="px-3 py-3.5 align-top font-mono text-xs text-slate-900 dark:text-slate-100 min-w-[165px]">
+            <div class="font-semibold">5,170 B (128s: 4,066 B)</div>
+            <div class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">Fallback: Inherent stateless</div>
+          </td>
+          <td class="px-3 py-3.5 align-top font-mono text-xs text-slate-800 dark:text-slate-200 whitespace-nowrap">
+            <div class="font-semibold">5,202 B</div>
+                   <div class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">~1448 vB (9.4x P2TR)</div>
+          </td>
+          <td class="px-3 py-3.5 align-top text-xs text-slate-700 dark:text-slate-300 min-w-[205px]">
+            <div class="font-mono"><span class="text-slate-500 dark:text-slate-400">KeyGen:</span> ~0.0003 ms (286 ns)</div>
+            <div class="font-mono mt-0.5"><span class="text-slate-500 dark:text-slate-400">Sign:</span> ~0.30 ms</div>
+            <div class="font-mono mt-0.5"><span class="text-slate-500 dark:text-slate-400">Verify:</span> ~0.19 ms (188.5 us)</div>
+            <div class="mt-1 text-[11px] text-slate-500 dark:text-slate-400 leading-snug">Localhost Ryzen 9 9950X3D (AES-NI/PCLMULQDQ): ~90–400x faster sign, ~2.9–3.3x slower verify vs. stateless SHRINCS (SHA-NI/AVX2)</div>
+          </td>
+          <td class="px-3 py-3.5 pr-4 align-top text-xs text-slate-700 dark:text-slate-300 min-w-[215px]">
+            <div class="font-mono font-semibold text-slate-900 dark:text-slate-100"><span class="font-normal text-slate-500 dark:text-slate-400">Sign:</span> Not yet benchmarked*</div>
+            <div class="font-mono mt-0.5 text-[11px]"><span class="text-slate-500 dark:text-slate-400">KeyGen:</span> Not yet benchmarked</div>
+            <div class="mt-1 text-[11px] text-slate-500 dark:text-slate-400 leading-snug">No MCU benchmarks yet; signing work is ~1.6x verify (proves 1 AES eval vs. ~1.7M SHA-256 calls for stateless SHRINCS), though VOLEitH verifier/RAM footprint needs embedded testing.</div>
+          </td>
+        </tr>
+
+        <tr class="scheme-row group border-b border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors bg-white dark:bg-slate-900"
+            data-family="symmetric-zk"
+            data-name="naest (nested faest — watch-only / stealth)"
+            data-pk="32"
+            data-sig="7210"
+            data-total="7242"
+            data-vbytes="1958.00"
+            data-hww="">
+          <td class="sticky left-0 z-10 py-3.5 pl-4 pr-3 align-top bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors border-r border-slate-100 dark:border-slate-800/80 min-w-[215px]">
+            <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
+              NAEST (Nested FAEST — Watch-Only / Stealth)<a href="#src-lclhost-naest-blog" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[8]</a><a href="#src-delving-naest" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[20]</a><a href="#src-faest-spec-v3" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[24]</a>
+            </div>
+            <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+              <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-violet-50 text-violet-800 ring-violet-300/80 dark:bg-violet-500/15 dark:text-violet-300 dark:ring-violet-500/30">
+                Symmetric ZK (AES)
+              </span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">Research Proposal</span>
+            </div>
+            <div class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+              Stateless · AES-128 + Hash / VOLEitH
+            </div>
+          </td>
+          <td class="px-3 py-3.5 align-top font-mono text-xs text-slate-800 dark:text-slate-200 whitespace-nowrap">
+            <div>32 B</div>
+            <div class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">SK: 32 B</div>
+          </td>
+          <td class="px-3 py-3.5 align-top font-mono text-xs text-slate-900 dark:text-slate-100 min-w-[165px]">
+            <div class="font-semibold">~7,210 B* (watch-only) / ~8,570 B* (stealth)</div>
+            <div class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">Fallback: Inherent stateless</div>
+          </td>
+          <td class="px-3 py-3.5 align-top font-mono text-xs text-slate-800 dark:text-slate-200 whitespace-nowrap">
+            <div class="font-semibold">7,242 B</div>
+                   <div class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">~1958 vB (12.7x P2TR)</div>
+          </td>
+          <td class="px-3 py-3.5 align-top text-xs text-slate-700 dark:text-slate-300 min-w-[205px]">
+            <div class="font-mono"><span class="text-slate-500 dark:text-slate-400">KeyGen:</span> ~sub-ms* (nested AES)</div>
+            <div class="font-mono mt-0.5"><span class="text-slate-500 dark:text-slate-400">Sign:</span> ~2x–3x FAEST-128f* (unbenchmarked)</div>
+            <div class="font-mono mt-0.5"><span class="text-slate-500 dark:text-slate-400">Verify:</span> ~2x–3x FAEST-128f* (unbenchmarked)</div>
+            <div class="mt-1 text-[11px] text-slate-500 dark:text-slate-400 leading-snug">Formula estimates from FAEST §3.1 (2-AES watch-only: 7,210 B*; 3-AES stealth: 8,570 B* + per-output PQ KEM ciphertext, e.g. 1,088 B ML-KEM-768)</div>
+          </td>
+          <td class="px-3 py-3.5 pr-4 align-top text-xs text-slate-700 dark:text-slate-300 min-w-[215px]">
+            <div class="font-mono font-semibold text-slate-900 dark:text-slate-100"><span class="font-normal text-slate-500 dark:text-slate-400">Sign:</span> Not yet benchmarked*</div>
+            <div class="font-mono mt-0.5 text-[11px]"><span class="text-slate-500 dark:text-slate-400">KeyGen:</span> Not yet benchmarked</div>
+            <div class="mt-1 text-[11px] text-slate-500 dark:text-slate-400 leading-snug">Design-stage proposal enabling offline signers + watch-only address derivation and stealth scanning without lattice signature verification in consensus; formal proofs and C/MCU code pending.</div>
+          </td>
+        </tr>
+
+        <tr class="scheme-row group border-b border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors bg-white dark:bg-slate-900"
             data-family="lattice"
             data-name="ml-dsa-44 (fips 204 / dilithium-2)"
             data-pk="1312"
@@ -1000,7 +1126,7 @@
             data-hww="0.1">
           <td class="sticky left-0 z-10 py-3.5 pl-4 pr-3 align-top bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors border-r border-slate-100 dark:border-slate-800/80 min-w-[215px]">
             <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-              ML-DSA-44 (FIPS 204 / Dilithium-2)<a href="#src-nist-fips-204" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[19]</a>
+              ML-DSA-44 (FIPS 204 / Dilithium-2)<a href="#src-nist-fips-204" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[22]</a>
             </div>
             <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
               <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-sky-50 text-sky-800 ring-sky-300/80 dark:bg-sky-500/15 dark:text-sky-300 dark:ring-sky-500/30">
@@ -1047,7 +1173,7 @@
             data-hww="">
           <td class="sticky left-0 z-10 py-3.5 pl-4 pr-3 align-top bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors border-r border-slate-100 dark:border-slate-800/80 min-w-[215px]">
             <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-              FN-DSA-512 (FIPS 206 Draft / Falcon-512)<a href="#src-nist-fips-206" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[20]</a>
+              FN-DSA-512 (FIPS 206 Draft / Falcon-512)<a href="#src-nist-fips-206" class="inline-block px-1 text-[10px] font-mono text-amber-700 hover:underline dark:text-amber-400">[23]</a>
             </div>
             <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
               <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-sky-50 text-sky-800 ring-sky-300/80 dark:bg-sky-500/15 dark:text-sky-300 dark:ring-sky-500/30">
@@ -1088,13 +1214,13 @@
       </div>
 
       <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
-        <strong>Note on units &amp; asterisks (*):</strong> Exact measurements come directly from NIST FIPS specs, liboqs/OpenSSL/falcon-sign.info benchmarks, <code>shrincs-bip</code>, Bram Cohen's <code>ring-fts</code> analysis, and Blockstream's Aug 2026 hardware wallet benchmarks. Entries marked <code>*</code> indicate order-of-magnitude or compression-count-derived ranges where standalone wall-clock benchmarks on desktop or embedded C hardware wallets are still pending.
+        <strong>Note on units &amp; asterisks (*):</strong> Exact measurements come directly from NIST FIPS specs, FAEST v3 / Localhost Research benchmarks, liboqs/OpenSSL/falcon-sign.info benchmarks, <code>shrincs-bip</code>, Bram Cohen's <code>ring-fts</code> analysis, and Blockstream's Aug 2026 hardware wallet benchmarks. Entries marked <code>*</code> indicate order-of-magnitude, formula-derived, or compression-count-derived ranges where standalone wall-clock benchmarks on desktop or embedded C hardware wallets are still pending.
       </p>
 
       <!-- Native Expandable Per-Scheme Notes (Zero JS) -->
       <details class="mt-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50">
         <summary class="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-xl">
-          <span>Read scheme-by-scheme cryptographic summaries &amp; security levels (14 schemes)</span>
+          <span>Read scheme-by-scheme cryptographic summaries &amp; security levels (16 schemes)</span>
           <span class="details-chevron text-slate-400 transition-transform duration-150" aria-hidden="true">▸</span>
         </summary>
         <div class="p-4 pt-2 grid grid-cols-1 md:grid-cols-2 gap-3 border-t border-slate-100 dark:border-slate-800">
@@ -1217,6 +1343,26 @@
           </span>
         </div>
         <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">Standardized stateful hash-based signature scheme. Proven cryptography, but static BIP-39 seed backups cannot safely track state across restores — the exact operational failure mode SHRINCS was invented to eliminate.</p>
+      </div>
+
+      <div class="rounded-lg border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 class="text-sm font-semibold text-slate-900 dark:text-slate-100">FAEST-128f v3 (AES / VOLE-in-the-Head)</h4>
+          <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-violet-50 text-violet-800 ring-violet-300/80 dark:bg-violet-500/15 dark:text-violet-300 dark:ring-violet-500/30">
+            NIST Cat 1 (~128-bit PQ)
+          </span>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">Symmetric-key zero-knowledge signature proving knowledge of an AES-128 key via QuickSilver + VOLE-in-the-Head (NIST Additional Signatures Round 3). Avoids lattice assumptions, stays truly stateless with 32 B public keys, and signs ~90–400x faster than stateless SHRINCS, trading ~2.9–3.3x slower verification and higher verifier code complexity (~5x SPHINCS+).</p>
+      </div>
+
+      <div class="rounded-lg border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 class="text-sm font-semibold text-slate-900 dark:text-slate-100">NAEST (Nested FAEST — Watch-Only / Stealth)</h4>
+          <span class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset bg-violet-50 text-violet-800 ring-violet-300/80 dark:bg-violet-500/15 dark:text-violet-300 dark:ring-violet-500/30">
+            NIST Cat 1 (proofs open)
+          </span>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">Localhost Research&#39;s Nov 2026 nested-AES extension of FAEST restoring BIP-32-style watch-only wallets (2-AES, ~7,210 B*) and reusable stealth addresses (3-AES, ~8,570 B* + KEM ciphertext) inside one symmetric-key proof. Incompatible with SHRINCS&#39;s 548 B stateful hybrid key format; formal security proofs and benchmarks remain future work.</p>
       </div>
 
       <div class="rounded-lg border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4">
@@ -1556,6 +1702,58 @@
 
         <tr class="border-b border-slate-200/70 dark:border-slate-800/80">
           <td class="py-2.5 pl-4 pr-3 text-xs font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
+            FAEST-128f v3
+          </td>
+          <td class="px-3 py-2.5 font-mono text-xs text-slate-700 dark:text-slate-300 whitespace-nowrap">
+            5,202 B
+          </td>
+          <td class="px-3 py-2.5 font-mono text-xs font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
+            1448.0 vB
+          </td>
+          <td class="px-3 py-2.5 w-44 sm:w-56">
+            <div class="h-2.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-violet-600 dark:bg-violet-400" style="width: 32.7%"></div>
+            </div>
+          </td>
+          <td class="px-3 py-2.5 font-mono text-xs text-slate-700 dark:text-slate-300 text-right whitespace-nowrap">
+            690
+          </td>
+          <td class="px-3 py-2.5 font-mono text-xs text-slate-700 dark:text-slate-300 text-right whitespace-nowrap">
+            1.15 tx/s
+          </td>
+          <td class="py-2.5 pl-3 pr-4 font-mono text-xs text-right whitespace-nowrap text-rose-700 dark:text-rose-400 font-semibold">
+            9.40x
+          </td>
+        </tr>
+
+        <tr class="border-b border-slate-200/70 dark:border-slate-800/80">
+          <td class="py-2.5 pl-4 pr-3 text-xs font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
+            NAEST (2-AES Watch-Only*)
+          </td>
+          <td class="px-3 py-2.5 font-mono text-xs text-slate-700 dark:text-slate-300 whitespace-nowrap">
+            7,242 B
+          </td>
+          <td class="px-3 py-2.5 font-mono text-xs font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
+            1958.0 vB
+          </td>
+          <td class="px-3 py-2.5 w-44 sm:w-56">
+            <div class="h-2.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-violet-600 dark:bg-violet-400" style="width: 44.2%"></div>
+            </div>
+          </td>
+          <td class="px-3 py-2.5 font-mono text-xs text-slate-700 dark:text-slate-300 text-right whitespace-nowrap">
+            510
+          </td>
+          <td class="px-3 py-2.5 font-mono text-xs text-slate-700 dark:text-slate-300 text-right whitespace-nowrap">
+            0.85 tx/s
+          </td>
+          <td class="py-2.5 pl-3 pr-4 font-mono text-xs text-right whitespace-nowrap text-rose-700 dark:text-rose-400 font-semibold">
+            12.71x
+          </td>
+        </tr>
+
+        <tr class="border-b border-slate-200/70 dark:border-slate-800/80">
+          <td class="py-2.5 pl-4 pr-3 text-xs font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
             SLH-DSA-128s
           </td>
           <td class="px-3 py-2.5 font-mono text-xs text-slate-700 dark:text-slate-300 whitespace-nowrap">
@@ -1655,7 +1853,7 @@
               <div id="calc-out-ratio" class="mt-1 font-mono text-lg font-bold text-emerald-700 dark:text-emerald-400">—</div>
             </div>
           </div>
-          <script id="calc-data" type="application/json">[{"id":"bip340-schnorr","name":"BIP-340 Schnorr","pkBytes":32,"sigBytes":64,"useP2trBaseline":true,"fallbackSigBytes":null},{"id":"shrincs-b","name":"SHRINCS-B (UXMSS)","pkBytes":32,"sigBytes":324,"useP2trBaseline":false,"fallbackSigBytes":5777},{"id":"shrincs-bip","name":"SHRINCS (Draft BIP)","pkBytes":48,"sigBytes":548,"useP2trBaseline":false,"fallbackSigBytes":5777},{"id":"shrincs-l","name":"SHRINCS-L (UXMSS)","pkBytes":32,"sigBytes":1092,"useP2trBaseline":false,"fallbackSigBytes":4396},{"id":"fn-dsa-512","name":"FN-DSA-512 (Falcon)","pkBytes":897,"sigBytes":666,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"xmss","name":"XMSS (Stateful)","pkBytes":64,"sigBytes":2500,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"cohen-ring-fts-8x","name":"Layered-Ring FTS (8x)","pkBytes":32,"sigBytes":2561,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"cohen-ring-fts-1x","name":"Layered-Ring FTS (1x)","pkBytes":32,"sigBytes":3429,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"bgs-cc","name":"BGS-CC","pkBytes":32,"sigBytes":3605,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"ml-dsa-44","name":"ML-DSA-44 (Lattice)","pkBytes":1312,"sigBytes":2420,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"sphincs-2p40","name":"SPHINCS+ (2^40)","pkBytes":32,"sigBytes":4396,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"slh-dsa-128s","name":"SLH-DSA-128s","pkBytes":32,"sigBytes":7856,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"slh-dsa-128f","name":"SLH-DSA-128f","pkBytes":32,"sigBytes":17088,"useP2trBaseline":false,"fallbackSigBytes":null}]</script>
+          <script id="calc-data" type="application/json">[{"id":"bip340-schnorr","name":"BIP-340 Schnorr","pkBytes":32,"sigBytes":64,"useP2trBaseline":true,"fallbackSigBytes":null},{"id":"shrincs-b","name":"SHRINCS-B (UXMSS)","pkBytes":32,"sigBytes":324,"useP2trBaseline":false,"fallbackSigBytes":5777},{"id":"shrincs-bip","name":"SHRINCS (Draft BIP)","pkBytes":48,"sigBytes":548,"useP2trBaseline":false,"fallbackSigBytes":5777},{"id":"shrincs-l","name":"SHRINCS-L (UXMSS)","pkBytes":32,"sigBytes":1092,"useP2trBaseline":false,"fallbackSigBytes":4396},{"id":"fn-dsa-512","name":"FN-DSA-512 (Falcon)","pkBytes":897,"sigBytes":666,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"xmss","name":"XMSS (Stateful)","pkBytes":64,"sigBytes":2500,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"cohen-ring-fts-8x","name":"Layered-Ring FTS (8x)","pkBytes":32,"sigBytes":2561,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"cohen-ring-fts-1x","name":"Layered-Ring FTS (1x)","pkBytes":32,"sigBytes":3429,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"bgs-cc","name":"BGS-CC","pkBytes":32,"sigBytes":3605,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"ml-dsa-44","name":"ML-DSA-44 (Lattice)","pkBytes":1312,"sigBytes":2420,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"sphincs-2p40","name":"SPHINCS+ (2^40)","pkBytes":32,"sigBytes":4396,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"faest-128f","name":"FAEST-128f v3","pkBytes":32,"sigBytes":5170,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"naest","name":"NAEST (2-AES Watch-Only*)","pkBytes":32,"sigBytes":7210,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"slh-dsa-128s","name":"SLH-DSA-128s","pkBytes":32,"sigBytes":7856,"useP2trBaseline":false,"fallbackSigBytes":null},{"id":"slh-dsa-128f","name":"SLH-DSA-128f","pkBytes":32,"sigBytes":17088,"useP2trBaseline":false,"fallbackSigBytes":null}]</script>
         </div>
       </div>
     </section>
@@ -2256,7 +2454,7 @@
               </span>
               <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Merged in BIPs Repo (Draft)</span>
             </div>
-            <h3 class="mt-3 text-lg font-bold text-slate-950 dark:text-white">BIP-360: P2MR (Pay-to-Merkle-Root) <span class="whitespace-nowrap"><a href="#src-bip-360" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[15]</a></span></h3>
+            <h3 class="mt-3 text-lg font-bold text-slate-950 dark:text-white">BIP-360: P2MR (Pay-to-Merkle-Root) <span class="whitespace-nowrap"><a href="#src-bip-360" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[17]</a></span></h3>
             <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">Formerly P2QRH / P2TSH. Removes Taproot&#39;s quantum-vulnerable elliptic-curve key-path spend so outputs commit exclusively to a script Merkle root.</p>
             <ul class="mt-3.5 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-3.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
               <li class="flex gap-2"><span class="text-amber-600 dark:text-amber-400 font-bold">•</span><span>Mitigates long-exposure quantum attacks against resting UTXOs whose public keys would otherwise sit exposed on-chain.</span></li>
@@ -2272,7 +2470,7 @@
               </span>
               <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Proposal / Draft BIP</span>
             </div>
-            <h3 class="mt-3 text-lg font-bold text-slate-950 dark:text-white">OP_CHECKSHRINCS &amp; Native PQ Opcodes <span class="whitespace-nowrap"><a href="#src-eprint-2025-2203" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[9]</a><a href="#src-shrincs-bip" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[12]</a></span></h3>
+            <h3 class="mt-3 text-lg font-bold text-slate-950 dark:text-white">OP_CHECKSHRINCS &amp; Native PQ Opcodes <span class="whitespace-nowrap"><a href="#src-eprint-2025-2203" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[10]</a><a href="#src-shrincs-bip" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[13]</a></span></h3>
             <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">Proposed Bitcoin Script opcode sketch (Jonas Nick / Blockstream Research) for native on-chain verification of SHRINCS or optimized hash-based signatures.</p>
             <ul class="mt-3.5 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-3.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
               <li class="flex gap-2"><span class="text-amber-600 dark:text-amber-400 font-bold">•</span><span>Relies exclusively on SHA-256 — the same cryptographic primitive Bitcoin already trusts for Proof-of-Work and Merkle commitments.</span></li>
@@ -2288,7 +2486,7 @@
               </span>
               <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Delving Bitcoin Proposal (Dec 2026)</span>
             </div>
-            <h3 class="mt-3 text-lg font-bold text-slate-950 dark:text-white">Separate ECC &amp; PQC Script Leaf Versions <span class="whitespace-nowrap"><a href="#src-delving-separate-leaves" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[16]</a></span></h3>
+            <h3 class="mt-3 text-lg font-bold text-slate-950 dark:text-white">Separate ECC &amp; PQC Script Leaf Versions <span class="whitespace-nowrap"><a href="#src-delving-separate-leaves" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[18]</a></span></h3>
             <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">Pieter Wuille (sipa) proposes splitting future PQ outputs into distinct ECC-world and PQC-world script leaf versions instead of mixing ECC and PQ opcodes inside one leaf.</p>
             <ul class="mt-3.5 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-3.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
               <li class="flex gap-2"><span class="text-amber-600 dark:text-amber-400 font-bold">•</span><span>Avoids brittle consensus intent-guessing: mixing OP_CHECKSIG and OP_CHECKSHRINCS in one leaf breaks manual hybrid scripts (ECC AND PQC) once ECC is disabled, risking burned funds.</span></li>
@@ -2305,7 +2503,7 @@
               </span>
               <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Active Design Debate (Dec 2026)</span>
             </div>
-            <h3 class="mt-3 text-lg font-bold text-slate-950 dark:text-white">ECC Disabling, Tripwires &amp; Transition Trade-offs <span class="whitespace-nowrap"><a href="#src-delving-separate-leaves" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[16]</a><a href="#src-delving-ecc-disabling" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[17]</a></span></h3>
+            <h3 class="mt-3 text-lg font-bold text-slate-950 dark:text-white">ECC Disabling, Tripwires &amp; Transition Trade-offs <span class="whitespace-nowrap"><a href="#src-delving-separate-leaves" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[18]</a><a href="#src-delving-ecc-disabling" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[19]</a></span></h3>
             <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">Allowing compact ECC leaves inside new PQ outputs raises a core transition question: how — and under whose trigger — should vulnerable ECC branches eventually be disabled?</p>
             <ul class="mt-3.5 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-3.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
               <li class="flex gap-2"><span class="text-amber-600 dark:text-amber-400 font-bold">•</span><span>Three deactivation routes for new PQ outputs (Tidwell &amp; Wuille): (1) an on-chain ECDLP cryptographic Tripwire proof (cleanest, triggered by any cooperative CRQC), (2) miner lockdown via hashrate signaling, or (3) an ecosystem soft fork disabling ECC outright.</span></li>
@@ -2321,7 +2519,7 @@
               </span>
               <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Live Verified Demo</span>
             </div>
-            <h3 class="mt-3 text-lg font-bold text-slate-950 dark:text-white">Simplicity on Liquid Mainnet <span class="whitespace-nowrap"><a href="#src-shrincs-simplicity" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[14]</a></span></h3>
+            <h3 class="mt-3 text-lg font-bold text-slate-950 dark:text-white">Simplicity on Liquid Mainnet <span class="whitespace-nowrap"><a href="#src-shrincs-simplicity" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[15]</a></span></h3>
             <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">Blockstream demonstrated live on-chain verification of SHRINCS-L signatures using Simplicity smart contracts on the Liquid sidechain mainnet.</p>
             <ul class="mt-3.5 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-3.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
               <li class="flex gap-2"><span class="text-amber-600 dark:text-amber-400 font-bold">•</span><span>Proves hash-based PQ transaction authorization works on a Bitcoin-derived UTXO ledger today without waiting for Bitcoin L1 soft forks.</span></li>
@@ -2336,12 +2534,12 @@
               </span>
               <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Active Consensus Debate</span>
             </div>
-            <h3 class="mt-3 text-lg font-bold text-slate-950 dark:text-white">Why Bitcoin Favors Hash-Based Over Lattices <span class="whitespace-nowrap"><a href="#src-nist-fips-205" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[18]</a><a href="#src-nist-fips-204" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[19]</a><a href="#src-nist-fips-206" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[20]</a></span></h3>
-            <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">Hash-based schemes trade slower hardware-wallet signing and larger stateless fallbacks for decades-old SHA-256 assumptions and clean constant-time code.</p>
+            <h3 class="mt-3 text-lg font-bold text-slate-950 dark:text-white">Hash-Based vs. Symmetric ZK vs. Lattices <span class="whitespace-nowrap"><a href="#src-lclhost-naest-blog" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[8]</a><a href="#src-delving-naest" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[20]</a><a href="#src-nist-fips-205" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[21]</a><a href="#src-nist-fips-204" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[22]</a><a href="#src-nist-fips-206" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[23]</a><a href="#src-faest-spec-v3" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[24]</a></span></h3>
+            <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">Bitcoin&#39;s PQ signature debate weighs cryptographic conservatism against signing speed, verifier complexity, and wallet features like watch-only derivation and stealth addresses.</p>
             <ul class="mt-3.5 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-3.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-              <li class="flex gap-2"><span class="text-amber-600 dark:text-amber-400 font-bold">•</span><span>ML-DSA-44 (FIPS 204): ultra-fast signing (&lt;0.5 s HWW, 0.28 ms CPU) and pure integer math, but 3,732 B combined PK+Sig and newer Module-LWE assumptions.</span></li>
-<li class="flex gap-2"><span class="text-amber-600 dark:text-amber-400 font-bold">•</span><span>FN-DSA-512 (Falcon): compact (~1,563 B PK+Sig) and blazingly fast verify (~40 us), but 53-bit floating-point FFT sampling is notoriously fragile against hardware wallet side-channel attacks.</span></li>
-<li class="flex gap-2"><span class="text-amber-600 dark:text-amber-400 font-bold">•</span><span>Hash-based (SHRINCS / Layered-Ring / SLH-DSA): zero new algebraic assumptions, tiny 32–48 B public keys, trivial constant-time implementation, and shrinking rapidly via 2026 research.</span></li>
+              <li class="flex gap-2"><span class="text-amber-600 dark:text-amber-400 font-bold">•</span><span>Hash-based (SHRINCS / Layered-Ring / SLH-DSA): zero new algebraic assumptions beyond SHA-256, tiny 32–48 B public keys, fast verification, and clean constant-time code — but slow stateless signing and no algebraic structure for watch-only xpubs or stealth addresses.</span></li>
+<li class="flex gap-2"><span class="text-amber-600 dark:text-amber-400 font-bold">•</span><span>Symmetric ZK (FAEST-128f / NAEST): stays within conservative symmetric assumptions (AES-128 + VOLE-in-the-Head), signs ~90–400x faster than stateless SHRINCS (0.30 ms CPU), and extends via nested AES circuits for watch-only wallets (~7,210 B*) and stealth addresses (~8,570 B* + KEM ct) — at the cost of ~2.9–3.3x slower verify, ~5x verifier code complexity, and unbenchmarked MCU performance.</span></li>
+<li class="flex gap-2"><span class="text-amber-600 dark:text-amber-400 font-bold">•</span><span>Lattices (ML-DSA-44 / FN-DSA-512): ultra-fast signing (&lt;0.5 s HWW, 0.28 ms CPU for ML-DSA-44) and compact signatures (FN-DSA ~1,563 B PK+Sig), but introduce newer Module-LWE / NTRU assumptions and — for Falcon — fragile floating-point side-channel risks on hardware wallets.</span></li>
             </ul>
           </article>
         </div>
@@ -2538,10 +2736,28 @@
               <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">Details the SHRINCS+ automated optimization platform, Bitcoin-specific verification constraints, Lean formal proof checks, and public leaderboard.</p>
             </li>
 
-            <li id="src-shrincspl-site" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
+            <li id="src-lclhost-naest-blog" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-baseline gap-2">
                   <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[8]</span>
+                  <a href="https://lclhost.org/blog/naest/" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 hover:underline leading-snug">
+                    NAEST: Watch-Only Wallets &amp; Stealth Addresses for Post-Quantum Bitcoin ↗
+                  </a>
+                </div>
+                <span class="shrink-0 rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-600 dark:text-slate-400">
+                  Research Blog
+                </span>
+              </div>
+              <div class="mt-1 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                Localhost Research · 2026-11-30
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">Introduces FAEST (AES + VOLE-in-the-Head) and NAEST (Nested FAEST) as conservative symmetric-key alternatives to stateless hash-based signatures that preserve watch-only derivation and stealth addresses.</p>
+            </li>
+
+            <li id="src-shrincspl-site" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[9]</span>
                   <a href="https://shrincspl.us/" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 hover:underline leading-snug">
                     shrincspl.us — Bitcoin Hash-Based Signature Optimization Leaderboard ↗
                   </a>
@@ -2559,7 +2775,7 @@
             <li id="src-eprint-2025-2203" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-baseline gap-2">
-                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[9]</span>
+                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[10]</span>
                   <a href="https://eprint.iacr.org/2025/2203" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 hover:underline leading-snug">
                     Hash-based Signature Schemes for Bitcoin (IACR ePrint 2025/2203) ↗
                   </a>
@@ -2577,7 +2793,7 @@
             <li id="src-bramcohen-repo" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-baseline gap-2">
-                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[10]</span>
+                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[11]</span>
                   <a href="https://github.com/bramcohen/layered-ring-hash-signatures" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 hover:underline leading-snug">
                     bramcohen/layered-ring-hash-signatures (ring-fts.pdf + analysis) ↗
                   </a>
@@ -2595,7 +2811,7 @@
             <li id="src-ring-fts-annotated" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-baseline gap-2">
-                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[11]</span>
+                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[12]</span>
                   <a href="https://github.com/judeallred/layered-ring-hash-signatures-for-dummies/blob/main/annotated/ring-fts-annotated.pdf" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 hover:underline leading-snug">
                     Layered-Ring Few-Time Signature &#39;For Dummies&#39; (Annotated 43-Page PDF) ↗
                   </a>
@@ -2613,7 +2829,7 @@
             <li id="src-shrincs-bip" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-baseline gap-2">
-                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[12]</span>
+                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[13]</span>
                   <a href="https://github.com/SHRINCS/shrincs-bip" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 hover:underline leading-snug">
                     SHRINCS/shrincs-bip — Draft Specification (SHRINCS.md) ↗
                   </a>
@@ -2631,7 +2847,7 @@
             <li id="src-shrincs-cpp" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-baseline gap-2">
-                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[13]</span>
+                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[14]</span>
                   <a href="https://github.com/BlockstreamResearch/shrincs-cpp" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 hover:underline leading-snug">
                     BlockstreamResearch/shrincs-cpp ↗
                   </a>
@@ -2649,7 +2865,7 @@
             <li id="src-shrincs-simplicity" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-baseline gap-2">
-                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[14]</span>
+                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[15]</span>
                   <a href="https://github.com/BlockstreamResearch/shrincs-simplicity-verifier" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 hover:underline leading-snug">
                     BlockstreamResearch/shrincs-simplicity-verifier ↗
                   </a>
@@ -2664,10 +2880,28 @@
               <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">Simplicity smart contract verifier (.simf) used to verify SHRINCS-L signatures live on the Liquid Network mainnet.</p>
             </li>
 
+            <li id="src-lclhost-faest-bench" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[16]</span>
+                  <a href="https://gist.github.com/lclhostresearch/58cf202588d16280bf22577386ad11a1" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 hover:underline leading-snug">
+                    FAEST-128f vs. SHRINCS (Stateless) Single-Core Benchmarks ↗
+                  </a>
+                </div>
+                <span class="shrink-0 rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-600 dark:text-slate-400">
+                  Code / Spec
+                </span>
+              </div>
+              <div class="mt-1 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                Localhost Research · 2026-11
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">Reproducible single-core Ryzen 9 9950X3D benchmark comparing FAEST-128f (286 ns keygen, 0.299 ms sign, 188.5 us verify) against stateless SHRINCS (27.3–121.5 ms sign, 57.7–148.2 us verify).</p>
+            </li>
+
             <li id="src-bip-360" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-baseline gap-2">
-                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[15]</span>
+                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[17]</span>
                   <a href="https://bip360.org/" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 hover:underline leading-snug">
                     BIP-360: Pay-to-Merkle-Root (P2MR) ↗
                   </a>
@@ -2685,7 +2919,7 @@
             <li id="src-delving-separate-leaves" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-baseline gap-2">
-                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[16]</span>
+                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[18]</span>
                   <a href="https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 hover:underline leading-snug">
                     Delving Bitcoin #3288: Separate leaf types for ECC and PQC scripts ↗
                   </a>
@@ -2703,7 +2937,7 @@
             <li id="src-delving-ecc-disabling" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-baseline gap-2">
-                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[17]</span>
+                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[19]</span>
                   <a href="https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/7" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 hover:underline leading-snug">
                     Delving Bitcoin #3288 (Posts 7–9): ECC Disabling Routes &amp; Tripwire Trade-offs ↗
                   </a>
@@ -2718,10 +2952,28 @@
               <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">Debates the three routes to disable ECC in new PQ outputs (cryptographic Tripwire proof, miner lockdown, or economic-majority soft fork) and the tension between perceived subjectivity and codifying expected ECC disabling from day one.</p>
             </li>
 
+            <li id="src-delving-naest" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[20]</span>
+                  <a href="https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 hover:underline leading-snug">
+                    Delving Bitcoin #3139: Introducing NAEST (Watch-Only Wallets &amp; Stealth Addresses) ↗
+                  </a>
+                </div>
+                <span class="shrink-0 rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-600 dark:text-slate-400">
+                  Forum / Proposal
+                </span>
+              </div>
+              <div class="mt-1 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                Localhost Research (nazirk), Jonas Nick &amp; Conduition · 2026-11-30
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">Technical specification sketch of 2-AES watch-only (~7,210 B*) and 3-AES stealth (~8,570 B* + KEM ciphertext) nested FAEST circuits, plus peer discussion on verifier complexity, parameter trade-offs, and SHRINCS compatibility.</p>
+            </li>
+
             <li id="src-nist-fips-205" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-baseline gap-2">
-                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[18]</span>
+                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[21]</span>
                   <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 hover:underline leading-snug">
                     NIST FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA) ↗
                   </a>
@@ -2739,7 +2991,7 @@
             <li id="src-nist-fips-204" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-baseline gap-2">
-                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[19]</span>
+                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[22]</span>
                   <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 hover:underline leading-snug">
                     NIST FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA) ↗
                   </a>
@@ -2757,7 +3009,7 @@
             <li id="src-nist-fips-206" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-baseline gap-2">
-                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[20]</span>
+                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[23]</span>
                   <a href="https://falcon-sign.info/" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 hover:underline leading-snug">
                     NIST FIPS 206 (Draft): FFT over NTRU-Lattice-Based Digital Signature (FN-DSA / Falcon) ↗
                   </a>
@@ -2771,6 +3023,24 @@
               </div>
               <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">NTRU lattice signature specification (FN-DSA-512: 897 B PK, ~666 B average signature).</p>
             </li>
+
+            <li id="src-faest-spec-v3" class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 scroll-mt-24">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">[24]</span>
+                  <a href="https://faest.info/faest-spec-v3.0.pdf" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 hover:underline leading-snug">
+                    FAEST Specification v3.0 (NIST Additional Signatures Round 3) ↗
+                  </a>
+                </div>
+                <span class="shrink-0 rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-600 dark:text-slate-400">
+                  Standard / BIP
+                </span>
+              </div>
+              <div class="mt-1 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                FAEST Team · 2026
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">VOLE-in-the-Head digital signature standard over AES-128/192/256 (FAEST-128f: 32 B PK, 32 B SK, 5,170 B signature; FAEST-128s: 4,066 B; FAEST-EM-128s: 3,498 B PK+Sig).</p>
+            </li>
           </ol>
         </div>
       </div>
@@ -2782,7 +3052,7 @@
       <div>
         <span class="font-mono font-bold text-slate-800 dark:text-slate-200">pqc.rocks</span>
         <span class="mx-2">·</span>
-        <span>Last updated 2026-12-07</span>
+        <span>Last updated 2026-12-08</span>
         <noscript>
           <span class="ml-2 inline-block rounded bg-emerald-50 dark:bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] text-emerald-700 dark:text-emerald-300">No-JS mode active — full content available</span>
         </noscript>

@@ -56,7 +56,7 @@ pqc.rocks/
 ### A. Adding or Updating a Signature Scheme
 1. Add any new primary citation to `data/sources.json` with a unique `id` (e.g., `"shrincspl-winner-2027"`).
 2. Add or update the scheme object in `data/schemes.json`:
-   - `family` must be one of: `"baseline"`, `"shrincs"`, `"stateless-hash"`, `"stateful-hash"`, `"lattice"`.
+   - `family` must be one of: `"baseline"`, `"shrincs"`, `"stateless-hash"`, `"stateful-hash"`, `"symmetric-zk"`, `"lattice"`.
    - Set numeric `pkBytes`, `skBytes`, and `sigBytes` (or `null` if not yet frozen, such as an active challenge).
    - **Automatic Bitcoin math**: `src/build.mjs` automatically computes `PK + Sig`, 1-in-2-out P2MR transaction `vBytes`, `Max tx / Block`, `Max TPS`, `vs. Taproot` multiplier, the hero log-scale witness strip, and the interactive JS calculator payload directly from `pkBytes` and `sigBytes`. You do **not** need to compute vBytes manually!
    - Populate both `desktop` (`keygen`, `sign`, `verify`, `verifyNotes`) and `hardwareWallet` (`keygen`, `sign`, `coldStartRangeSec`, `notes`).

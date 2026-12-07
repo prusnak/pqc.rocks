@@ -160,15 +160,15 @@
     {
       "id": "hash-vs-lattice",
       "badge": "Design Trade-off",
-      "title": "Why Bitcoin Favors Hash-Based Over Lattices",
+      "title": "Hash-Based vs. Symmetric ZK vs. Lattices",
       "status": "Active Consensus Debate",
-      "summary": "Hash-based schemes trade slower hardware-wallet signing and larger stateless fallbacks for decades-old SHA-256 assumptions and clean constant-time code.",
+      "summary": "Bitcoin's PQ signature debate weighs cryptographic conservatism against signing speed, verifier complexity, and wallet features like watch-only derivation and stealth addresses.",
       "details": [
-        "ML-DSA-44 (FIPS 204): ultra-fast signing (<0.5 s HWW, 0.28 ms CPU) and pure integer math, but 3,732 B combined PK+Sig and newer Module-LWE assumptions.",
-        "FN-DSA-512 (Falcon): compact (~1,563 B PK+Sig) and blazingly fast verify (~40 us), but 53-bit floating-point FFT sampling is notoriously fragile against hardware wallet side-channel attacks.",
-        "Hash-based (SHRINCS / Layered-Ring / SLH-DSA): zero new algebraic assumptions, tiny 32–48 B public keys, trivial constant-time implementation, and shrinking rapidly via 2026 research."
+        "Hash-based (SHRINCS / Layered-Ring / SLH-DSA): zero new algebraic assumptions beyond SHA-256, tiny 32–48 B public keys, fast verification, and clean constant-time code — but slow stateless signing and no algebraic structure for watch-only xpubs or stealth addresses.",
+        "Symmetric ZK (FAEST-128f / NAEST): stays within conservative symmetric assumptions (AES-128 + VOLE-in-the-Head), signs ~90–400x faster than stateless SHRINCS (0.30 ms CPU), and extends via nested AES circuits for watch-only wallets (~7,210 B*) and stealth addresses (~8,570 B* + KEM ct) — at the cost of ~2.9–3.3x slower verify, ~5x verifier code complexity, and unbenchmarked MCU performance.",
+        "Lattices (ML-DSA-44 / FN-DSA-512): ultra-fast signing (<0.5 s HWW, 0.28 ms CPU for ML-DSA-44) and compact signatures (FN-DSA ~1,563 B PK+Sig), but introduce newer Module-LWE / NTRU assumptions and — for Falcon — fragile floating-point side-channel risks on hardware wallets."
       ],
-      "sourceIds": ["nist-fips-205", "nist-fips-204", "nist-fips-206"]
+      "sourceIds": ["lclhost-naest-blog", "delving-naest", "nist-fips-205", "nist-fips-204", "nist-fips-206", "faest-spec-v3"]
     }
   ]
 }

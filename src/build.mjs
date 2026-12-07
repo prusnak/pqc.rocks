@@ -80,10 +80,20 @@ function validateData({ site, schemes, hardwareWallets, frontiers, sources }) {
     errors.push('data/site.json must define domain, lastUpdated, and repoUrl');
   }
 
+  const validFamilies = new Set([
+    'baseline',
+    'shrincs',
+    'stateless-hash',
+    'stateful-hash',
+    'symmetric-zk',
+    'lattice',
+  ]);
   const seenSchemeIds = new Set();
   for (const s of schemes) {
     if (!s.id || !s.name || !s.family) {
       errors.push(`Scheme missing id/name/family: ${JSON.stringify(s)}`);
+    } else if (!validFamilies.has(s.family)) {
+      errors.push(`Scheme "${s.id}" has unknown family "${s.family}"`);
     }
     if (seenSchemeIds.has(s.id)) {
       errors.push(`Duplicate scheme id: ${s.id}`);
@@ -131,6 +141,8 @@ function familyBadgeClasses(family) {
       return 'bg-emerald-50 text-emerald-800 ring-emerald-300/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30';
     case 'stateful-hash':
       return 'bg-rose-50 text-rose-800 ring-rose-300/80 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/30';
+    case 'symmetric-zk':
+      return 'bg-violet-50 text-violet-800 ring-violet-300/80 dark:bg-violet-500/15 dark:text-violet-300 dark:ring-violet-500/30';
     case 'lattice':
       return 'bg-sky-50 text-sky-800 ring-sky-300/80 dark:bg-sky-500/15 dark:text-sky-300 dark:ring-sky-500/30';
     default:
@@ -148,6 +160,8 @@ function familyBarClasses(family) {
       return 'bg-emerald-600 dark:bg-emerald-400';
     case 'stateful-hash':
       return 'bg-rose-500 dark:bg-rose-400';
+    case 'symmetric-zk':
+      return 'bg-violet-600 dark:bg-violet-400';
     case 'lattice':
       return 'bg-sky-600 dark:bg-sky-400';
     default:
@@ -567,7 +581,7 @@ function renderHtml({ site, schemes, hardwareWallets, frontiers, sources }) {
             State of Post-Quantum Cryptography for Bitcoin
           </h1>
           <p class="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-            ${escapeHtml(site.tagline)} Focused primarily on conservative <strong class="font-semibold text-slate-900 dark:text-white">SHA-256 hash-based signatures</strong> — including <strong>SHRINCS</strong>, <strong>SHRINCS+</strong>, <strong>UXMSS (SHRINCS-B &amp; SHRINCS-L)</strong>, <strong>SLH-DSA (SPHINCS+)</strong>, and <strong>Bram Cohen's Layered-Ring FTS</strong> — alongside lattice context and Bitcoin BIPs.
+            ${escapeHtml(site.tagline)} Focused primarily on conservative <strong class="font-semibold text-slate-900 dark:text-white">SHA-256 hash-based signatures</strong> — including <strong>SHRINCS</strong>, <strong>SHRINCS+</strong>, <strong>UXMSS (SHRINCS-B &amp; SHRINCS-L)</strong>, <strong>SLH-DSA (SPHINCS+)</strong>, and <strong>Bram Cohen's Layered-Ring FTS</strong> — alongside symmetric-ZK (<strong>FAEST / NAEST</strong>), lattice context, and Bitcoin BIPs.
           </p>
         </div>
 
@@ -607,6 +621,7 @@ function renderHtml({ site, schemes, hardwareWallets, frontiers, sources }) {
               <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span>SHRINCS</span>
               <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>Stateless Hash</span>
               <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span>Stateful Hash</span>
+              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-violet-600 dark:bg-violet-400"></span>Symmetric ZK (AES)</span>
               <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-sky-600 dark:bg-sky-400"></span>Lattice Context</span>
             </div>
           </div>
@@ -626,7 +641,7 @@ function renderHtml({ site, schemes, hardwareWallets, frontiers, sources }) {
             Signature Sizes, KeyGen, Signing &amp; Verification Speeds
           </h2>
           <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 max-w-3xl">
-            Side-by-side metrics for Bitcoin's classical Taproot baseline, hash-based post-quantum candidates (SHRINCS family, Layered-Ring FTS, BGS-CC, SLH-DSA / SPHINCS+, XMSS), and standardized lattice schemes for context.
+            Side-by-side metrics for Bitcoin's classical Taproot baseline, hash-based post-quantum candidates (SHRINCS family, Layered-Ring FTS, BGS-CC, SLH-DSA / SPHINCS+, XMSS), symmetric-ZK AES schemes (FAEST-128f / NAEST), and standardized lattice schemes for context.
           </p>
         </div>
       </div>
@@ -647,6 +662,9 @@ function renderHtml({ site, schemes, hardwareWallets, frontiers, sources }) {
             <button type="button" data-filter="stateful-hash" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors">
               Stateful Hash-Based
             </button>
+            <button type="button" data-filter="symmetric-zk" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors">
+              Symmetric ZK (AES)
+            </button>
             <button type="button" data-filter="lattice-baseline" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors">
               Lattice &amp; Baseline
             </button>
@@ -656,7 +674,7 @@ function renderHtml({ site, schemes, hardwareWallets, frontiers, sources }) {
             <input
               id="scheme-search"
               type="search"
-              placeholder="Filter schemes (e.g. SHRINCS, Bram, 128s)..."
+              placeholder="Filter schemes (e.g. SHRINCS, FAEST, Bram)..."
               class="w-60 sm:w-64 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none"
             />
           </div>
@@ -705,7 +723,7 @@ function renderHtml({ site, schemes, hardwareWallets, frontiers, sources }) {
       </div>
 
       <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
-        <strong>Note on units &amp; asterisks (*):</strong> Exact measurements come directly from NIST FIPS specs, liboqs/OpenSSL/falcon-sign.info benchmarks, <code>shrincs-bip</code>, Bram Cohen's <code>ring-fts</code> analysis, and Blockstream's Aug 2026 hardware wallet benchmarks. Entries marked <code>*</code> indicate order-of-magnitude or compression-count-derived ranges where standalone wall-clock benchmarks on desktop or embedded C hardware wallets are still pending.
+        <strong>Note on units &amp; asterisks (*):</strong> Exact measurements come directly from NIST FIPS specs, FAEST v3 / Localhost Research benchmarks, liboqs/OpenSSL/falcon-sign.info benchmarks, <code>shrincs-bip</code>, Bram Cohen's <code>ring-fts</code> analysis, and Blockstream's Aug 2026 hardware wallet benchmarks. Entries marked <code>*</code> indicate order-of-magnitude, formula-derived, or compression-count-derived ranges where standalone wall-clock benchmarks on desktop or embedded C hardware wallets are still pending.
       </p>
 
       <!-- Native Expandable Per-Scheme Notes (Zero JS) -->

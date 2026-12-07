@@ -4,7 +4,7 @@
   "repoUrl": "https://github.com/prusnak/pqc.rocks",
   "title": "pqc.rocks — Post-Quantum Cryptography for Bitcoin",
   "tagline": "Mapping the state of post-quantum signature schemes for Bitcoin integration — key sizes, key generation, signing & verification speeds on desktop CPUs and hardware wallets.",
-  "lastUpdated": "2026-12-07",
+  "lastUpdated": "2026-12-08",
   "bitcoinModel": {
     "blockWeightLimit": 4000000,
     "blockVBytes": 1000000,

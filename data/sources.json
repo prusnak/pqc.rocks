@@ -63,6 +63,15 @@
     "summary": "Details the SHRINCS+ automated optimization platform, Bitcoin-specific verification constraints, Lean formal proof checks, and public leaderboard."
   },
   {
+    "id": "lclhost-naest-blog",
+    "category": "blog",
+    "title": "NAEST: Watch-Only Wallets & Stealth Addresses for Post-Quantum Bitcoin",
+    "author": "Localhost Research",
+    "date": "2026-11-30",
+    "url": "https://lclhost.org/blog/naest/",
+    "summary": "Introduces FAEST (AES + VOLE-in-the-Head) and NAEST (Nested FAEST) as conservative symmetric-key alternatives to stateless hash-based signatures that preserve watch-only derivation and stealth addresses."
+  },
+  {
     "id": "shrincspl-site",
     "category": "challenge",
     "title": "shrincspl.us — Bitcoin Hash-Based Signature Optimization Leaderboard",
@@ -126,6 +135,15 @@
     "summary": "Simplicity smart contract verifier (.simf) used to verify SHRINCS-L signatures live on the Liquid Network mainnet."
   },
   {
+    "id": "lclhost-faest-bench",
+    "category": "repo",
+    "title": "FAEST-128f vs. SHRINCS (Stateless) Single-Core Benchmarks",
+    "author": "Localhost Research",
+    "date": "2026-11",
+    "url": "https://gist.github.com/lclhostresearch/58cf202588d16280bf22577386ad11a1",
+    "summary": "Reproducible single-core Ryzen 9 9950X3D benchmark comparing FAEST-128f (286 ns keygen, 0.299 ms sign, 188.5 us verify) against stateless SHRINCS (27.3–121.5 ms sign, 57.7–148.2 us verify)."
+  },
+  {
     "id": "bip-360",
     "category": "standard",
     "title": "BIP-360: Pay-to-Merkle-Root (P2MR)",
@@ -153,6 +171,15 @@
     "summary": "Debates the three routes to disable ECC in new PQ outputs (cryptographic Tripwire proof, miner lockdown, or economic-majority soft fork) and the tension between perceived subjectivity and codifying expected ECC disabling from day one."
   },
   {
+    "id": "delving-naest",
+    "category": "forum",
+    "title": "Delving Bitcoin #3139: Introducing NAEST (Watch-Only Wallets & Stealth Addresses)",
+    "author": "Localhost Research (nazirk), Jonas Nick & Conduition",
+    "date": "2026-11-30",
+    "url": "https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139",
+    "summary": "Technical specification sketch of 2-AES watch-only (~7,210 B*) and 3-AES stealth (~8,570 B* + KEM ciphertext) nested FAEST circuits, plus peer discussion on verifier complexity, parameter trade-offs, and SHRINCS compatibility."
+  },
+  {
     "id": "nist-fips-205",
     "category": "standard",
     "title": "NIST FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
@@ -178,5 +205,14 @@
     "date": "2024–2026",
     "url": "https://falcon-sign.info/",
     "summary": "NTRU lattice signature specification (FN-DSA-512: 897 B PK, ~666 B average signature)."
+  },
+  {
+    "id": "faest-spec-v3",
+    "category": "standard",
+    "title": "FAEST Specification v3.0 (NIST Additional Signatures Round 3)",
+    "author": "FAEST Team",
+    "date": "2026",
+    "url": "https://faest.info/faest-spec-v3.0.pdf",
+    "summary": "VOLE-in-the-Head digital signature standard over AES-128/192/256 (FAEST-128f: 32 B PK, 32 B SK, 5,170 B signature; FAEST-128s: 4,066 B; FAEST-EM-128s: 3,498 B PK+Sig)."
   }
 ]
