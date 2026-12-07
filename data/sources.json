@@ -27,6 +27,15 @@
     "summary": "Release of A Layered-Ring Few-Time Signature for Stateless Hash-Based Signatures achieving 3,429 B at 1x signing budget and 2,561 B at 8x budget."
   },
   {
+    "id": "x-bramcohen-ring-annotated",
+    "category": "x-post",
+    "title": "Bram Cohen X Post — Annotated 'For Dummies' Layered-Ring Guide",
+    "author": "@bramcohen",
+    "date": "2026-12-07",
+    "url": "https://x.com/bramcohen/status/2130025368094716126",
+    "summary": "Highlights Jude Allred's 43-page heavily annotated study edition of the Layered-Ring FTS paper, including an accessible hash-based signatures primer, worked examples, caveats, and recomputed formulas."
+  },
+  {
     "id": "blockstream-hww-blog",
     "category": "blog",
     "title": "Are hardware wallets ready to produce post-quantum signatures?",
@@ -78,7 +87,16 @@
     "author": "Bram Cohen",
     "date": "2026-12",
     "url": "https://github.com/bramcohen/layered-ring-hash-signatures",
-    "summary": "Paper LaTeX source (paper/ring-fts.pdf) and Python coverage/parameter search scripts demonstrating 3,429 B (1x) and 2,561 B (8x) stateless FTS signatures."
+    "summary": "Paper LaTeX source (paper/ring-fts.pdf) and Python coverage/parameter search scripts (evaluated against Blockstream's SPHINCS-Parameters cost model) demonstrating 3,429 B (1x) and 2,561 B (8x) stateless FTS signatures."
+  },
+  {
+    "id": "ring-fts-annotated",
+    "category": "paper",
+    "title": "Layered-Ring Few-Time Signature 'For Dummies' (Annotated 43-Page PDF)",
+    "author": "Jude Allred (annotating Bram Cohen)",
+    "date": "2026-12-07",
+    "url": "https://github.com/judeallred/layered-ring-hash-signatures-for-dummies/blob/main/annotated/ring-fts-annotated.pdf",
+    "summary": "43-page study edition pairing a beginner primer on hash-based signatures with paragraph-by-paragraph annotations, worked numerical examples, security-model caveats, and independently recomputed parameter checks."
   },
   {
     "id": "shrincs-bip",

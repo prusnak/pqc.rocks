@@ -70,25 +70,25 @@
       "name": "BGS-CC (Guarded Sharing DAG FTS)",
       "bytes": 3605,
       "delta": "-54%",
-      "budget": "1x signing budget",
+      "budget": "0.97x sign · 1,335 verify",
       "accent": "sky",
-      "note": "Prior best stateless FTS benchmark"
+      "note": "Prior best stateless FTS benchmark (1,060 B DAG + 2,544 B WOTS hypertree)"
     },
     {
       "name": "Bram Cohen Layered-Ring FTS (1x)",
       "bytes": 3429,
       "delta": "-56%",
-      "budget": "1x signing budget",
+      "budget": "0.99x sign · 1,406 verify",
       "accent": "emerald",
-      "note": "5% smaller than BGS-CC at identical signing work"
+      "note": "5% smaller than BGS-CC; 884 B ring FTS + 2,544 B WOTS hypertree (+1 B flag)"
     },
     {
       "name": "Bram Cohen Layered-Ring FTS (8x)",
       "bytes": 2561,
       "delta": "-67%",
-      "budget": "8x signing budget",
+      "budget": "7.87x sign · 1,570 verify",
       "accent": "emerald",
-      "note": "Approaches ML-DSA-44 signature size (2,420 B) with pure SHA-256 assumptions"
+      "note": "948 B ring FTS + 1,612 B hypertree — near ML-DSA-44 (2,420 B) with pure SHA-256"
     }
   ],
   "bitcoinIntegration": [

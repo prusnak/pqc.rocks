@@ -173,7 +173,7 @@
     "familyLabel": "Stateless Hash-Based",
     "stateModel": "Stateless",
     "assumption": "SHA-256 / Hash-only",
-    "securityLevel": "NIST Cat 1 (~128-bit target)",
+    "securityLevel": "NIST Cat 1 (~128-bit, 2^40 sig cap)",
     "pkBytes": 32,
     "skBytes": 64,
     "sigBytes": 3429,
@@ -182,21 +182,21 @@
     "fallbackLabel": "Inherent stateless",
     "desktop": {
       "keygen": "Baseline SPHINCS-class*",
-      "sign": "1x baseline signing budget",
-      "verify": "Fast / node-practical*",
-      "verifyNotes": "5% smaller than BGS-CC (3,605 B) at identical signing work"
+      "sign": "~1.68M hashes (0.99x shrincs-bip)*",
+      "verify": "1,406 hashes (0.89x shrincs-bip)*",
+      "verifyNotes": "884 B ring FTS + 2,544 B WOTS hypertree (+1 B flag); 5% smaller than BGS-CC (3,605 B)"
     },
     "hardwareWallet": {
       "keygen": "Not yet benchmarked",
-      "sign": "Expected ~SPHINCS+ / BGS-CC class*",
+      "sign": "Expected ~shrincs-bip stateless class*",
       "coldStartRangeSec": null,
-      "notes": "Published Dec 2026 as paper + Python parameter analysis (bramcohen/layered-ring-hash-signatures); no C/HWW port yet."
+      "notes": "Paper + Python analysis against Blockstream's SPHINCS-Parameters model (no C/HWW port yet); coverage count is validated by sampling, not yet formally proved."
     },
     "status": "Research Paper",
     "bitcoinFit": "high",
     "highlight": true,
-    "summary": "Bram Cohen's Dec 2026 few-time signature construction replacing FORS at the bottom of a SPHINCS-style stack with stacked identical rings of hash nodes whose offsets halve per layer. Cuts stateless signatures to 3,429 B at standard signing cost.",
-    "sourceIds": ["x-bramcohen-ring", "bramcohen-repo"]
+    "summary": "Bram Cohen's Dec 2026 few-time signature replacing FORS with stacked identical rings of hash nodes whose offsets halve per layer. Cuts stateless signatures to 3,429 B (884 B ring + 2,544 B WOTS hypertree) at 0.99x shrincs-bip signing work and 0.89x verification cost.",
+    "sourceIds": ["x-bramcohen-ring", "bramcohen-repo", "x-bramcohen-ring-annotated", "ring-fts-annotated"]
   },
   {
     "id": "cohen-ring-fts-8x",
@@ -206,7 +206,7 @@
     "familyLabel": "Stateless Hash-Based",
     "stateModel": "Stateless",
     "assumption": "SHA-256 / Hash-only",
-    "securityLevel": "NIST Cat 1 (~128-bit target)",
+    "securityLevel": "NIST Cat 1 (~128-bit, 2^40 sig cap)",
     "pkBytes": 32,
     "skBytes": 64,
     "sigBytes": 2561,
@@ -215,21 +215,21 @@
     "fallbackLabel": "Inherent stateless",
     "desktop": {
       "keygen": "Baseline SPHINCS-class*",
-      "sign": "8x baseline signing work",
-      "verify": "Fast / node-practical*",
-      "verifyNotes": "Shifts heavy hashing onto signer while keeping node verification compact & fast"
+      "sign": "~13.4M hashes (7.87x shrincs-bip)*",
+      "verify": "1,570 hashes (1.00x shrincs-bip)*",
+      "verifyNotes": "948 B ring FTS + 1,612 B WOTS hypertree (+1 B flag); keeps node verification equal to shrincs-bip avg"
     },
     "hardwareWallet": {
       "keygen": "Not yet benchmarked",
-      "sign": "Heavy (~8x stateless MCU cost)*",
+      "sign": "Heavy (~7.9x stateless MCU cost)*",
       "coldStartRangeSec": null,
-      "notes": "8x signing budget likely takes minutes on current non-accelerated HWW MCUs; attractive for desktop signers, future SHA hardware, or emergency stateless fallbacks."
+      "notes": "7.87x signing budget (~13.4M hashes) would take minutes on current non-accelerated HWW MCUs; attractive for desktop signers, future SHA hardware, or emergency stateless fallbacks."
     },
     "status": "Research Paper",
     "bitcoinFit": "high",
     "highlight": true,
-    "summary": "Aggressive size-optimized point of Bram Cohen's Layered-Ring FTS: reaches 2,561-byte pure stateless hash-based signatures — approaching ML-DSA-44's 2,420 B signature without lattice assumptions — by spending 8x more signing work.",
-    "sourceIds": ["x-bramcohen-ring", "bramcohen-repo"]
+    "summary": "Aggressive size-optimized point of Bram Cohen's Layered-Ring FTS: reaches 2,561 B (948 B ring + 1,612 B WOTS hypertree) — approaching ML-DSA-44's 2,420 B signature without lattice assumptions — by spending 7.87x signing work while keeping verification at 1,570 hashes.",
+    "sourceIds": ["x-bramcohen-ring", "bramcohen-repo", "x-bramcohen-ring-annotated", "ring-fts-annotated"]
   },
   {
     "id": "bgs-cc",
@@ -248,9 +248,9 @@
     "fallbackLabel": "Inherent stateless",
     "desktop": {
       "keygen": "SPHINCS-class*",
-      "sign": "1x baseline signing budget",
-      "verify": "Fast*",
-      "verifyNotes": "DAG-based few-time signature with guarded sharing; baseline compared against Layered-Ring FTS"
+      "sign": "~1.66M hashes (0.97x shrincs-bip)*",
+      "verify": "1,335 hashes (0.85x shrincs-bip)*",
+      "verifyNotes": "1,060 B DAG FTS + 2,544 B WOTS hypertree (+1 B flag); guarded-sharing baseline vs Layered-Ring FTS"
     },
     "hardwareWallet": {
       "keygen": "Not benchmarked",

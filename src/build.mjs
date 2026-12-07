@@ -965,37 +965,64 @@ function renderHtml({ site, schemes, hardwareWallets, frontiers, sources }) {
               Bram Cohen's Layered-Ring Few-Time Signatures
             </h2>
             <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Published in December 2026 (<a href="https://x.com/bramcohen/status/2129679722837930235" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-400 hover:underline font-medium">X thread ↗</a> · <a href="https://github.com/bramcohen/layered-ring-hash-signatures" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-400 hover:underline font-medium">GitHub repo ↗</a>), <em>"A Layered-Ring Few-Time Signature for Stateless Hash-Based Signatures"</em> targets the bottom FTS layer of SPHINCS-style trees (historically FORS).
+              Published in December 2026 (<a href="https://x.com/bramcohen/status/2129679722837930235" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-400 hover:underline font-medium">X thread ↗</a> · <a href="https://github.com/bramcohen/layered-ring-hash-signatures" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-400 hover:underline font-medium">GitHub repo ↗</a> · <a href="https://github.com/judeallred/layered-ring-hash-signatures-for-dummies/blob/main/annotated/ring-fts-annotated.pdf" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-400 hover:underline font-medium">Annotated PDF ↗</a>), <em>"A Layered-Ring Few-Time Signature for Stateless Hash-Based Signatures"</em> targets the bottom FTS layer of SPHINCS-style trees (historically FORS) under Blockstream's <code>SPHINCS-Parameters</code> / <code>shrincs-bip</code> cost model (<code>2^40</code> sig cap).
             </p>
             <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
               <li class="flex gap-2">
                 <span class="font-mono text-emerald-600 dark:text-emerald-400 font-bold">→</span>
-                <span><strong>Mechanism:</strong> Replaces independent Merkle trees with a <em>stack of identical rings of hash nodes whose offsets halve from layer to layer</em>, squeezing more security bits per revealed authentication byte.</span>
+                <span><strong>Mechanism:</strong> Replaces independent Merkle trees with a <em>stack of identical rings of hash nodes whose offsets halve from layer to layer</em> (avoiding BGS-CC's per-leaf guard secrets), squeezing more security bits per revealed authentication byte.</span>
               </li>
               <li class="flex gap-2">
                 <span class="font-mono text-emerald-600 dark:text-emerald-400 font-bold">→</span>
-                <span><strong>3,429 B at 1x signing budget:</strong> ~5% smaller than the prior DAG baseline <strong>BGS-CC (3,605 B)</strong> with no extra signing work, and <strong>56% smaller</strong> than NIST SLH-DSA-128s (7,856 B).</span>
+                <span><strong>3,429 B at ~1x signing (0.99x <code>shrincs-bip</code>):</strong> ~5% smaller than <strong>BGS-CC (3,605 B)</strong> and <strong>56% smaller</strong> than NIST SLH-DSA-128s (7,856 B), using just <strong>1,406</strong> verify hashes (0.89x <code>shrincs-bip</code> avg). The ring FTS itself is only <strong>884 B</strong> — the remaining <strong>2,544 B (74%)</strong> is still the WOTS hypertree.</span>
               </li>
               <li class="flex gap-2">
                 <span class="font-mono text-emerald-600 dark:text-emerald-400 font-bold">→</span>
-                <span><strong>2,561 B at 8x signing budget:</strong> Shifts 8x heavier hashing onto the wallet signer while keeping node verification compact and practical — putting pure stateless hash signatures near ML-DSA-44's 2,420 B signature footprint!</span>
+                <span><strong>2,561 B at ~8x signing (7.87x <code>shrincs-bip</code>):</strong> 948 B ring + 1,612 B hypertree, putting pure stateless hash signatures near ML-DSA-44's 2,420 B footprint while keeping verification at <strong>1,570</strong> hashes (1.00x <code>shrincs-bip</code> avg).</span>
               </li>
               <li class="flex gap-2">
                 <span class="font-mono text-emerald-600 dark:text-emerald-400 font-bold">→</span>
-                <span><strong>Bitcoin &amp; Hardware Wallet Implication:</strong> Currently paper + Python modeling (<code>ring-fts.pdf</code>); no production C or MCU benchmarks yet. At 8x signing work, cold-start signing on current non-accelerated hardware wallets would take minutes — making it especially compelling for desktop signers, future SHA-accelerated hardware, or shrinking <strong>SHRINCS's stateless fallback</strong>.</span>
+                <span><strong>Proof &amp; Hardware Wallet Caveats:</strong> Currently paper + Python modeling (no C/MCU port yet), and the layer-by-layer coverage count is validated by sampling rather than a formal reduction proof. At ~13.4M hashes (8x), cold signing on non-accelerated HWWs would take minutes — best suited for desktop signers, future SHA hardware, or shrinking <strong>SHRINCS's stateless fallback</strong>.</span>
               </li>
             </ul>
           </div>
 
-          <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-5 sm:p-6 shadow-xs">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">
-              Stateless Hash-Based Signature Compression Progression (Bytes)
-            </h3>
-            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Pure stateless schemes require zero wallet state tracking — every byte saved directly improves both standalone PQ spending and SHRINCS fallback recovery.
-            </p>
-            <div class="mt-5 space-y-4">
-              ${statelessBarsHtml}
+          <div class="lg:col-span-7 space-y-4">
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-5 sm:p-6 shadow-xs">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                Stateless Hash-Based Signature Compression Progression (Bytes)
+              </h3>
+              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                Pure stateless schemes require zero wallet state tracking — every byte saved directly improves both standalone PQ spending and SHRINCS fallback recovery.
+              </p>
+              <div class="mt-5 space-y-4">
+                ${statelessBarsHtml}
+              </div>
+            </div>
+
+            <!-- Annotated "For Dummies" Study Edition Callout -->
+            <div class="rounded-2xl border border-emerald-200/90 dark:border-emerald-500/30 bg-emerald-50/50 dark:bg-emerald-500/10 p-5">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                    Study Companion · Shared by @bramcohen (Dec 2026)
+                  </span>
+                  <h3 class="mt-0.5 text-sm sm:text-base font-bold text-slate-950 dark:text-white">
+                    Annotated "For Dummies" Edition (43-Page Walkthrough)
+                  </h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <a href="https://github.com/judeallred/layered-ring-hash-signatures-for-dummies/blob/main/annotated/ring-fts-annotated.pdf" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 px-3 py-1.5 text-xs font-semibold text-white dark:text-slate-950 transition-colors">
+                    Read Annotated PDF ↗
+                  </a>
+                  <a href="https://x.com/bramcohen/status/2130025368094716126" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-emerald-300 dark:border-emerald-500/40 px-3 py-1.5 text-xs font-medium text-emerald-900 dark:text-emerald-200 hover:bg-emerald-100/70 dark:hover:bg-emerald-500/20 transition-colors">
+                    Bram's X Post ↗
+                  </a>
+                </div>
+              </div>
+              <p class="mt-2.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                Created by Jude Allred and recommended by Bram Cohen, this 43-page annotated guide starts with a ground-up primer on hash-based signatures (from a single hash function to SPHINCS-style hypertrees and FTS), then walks through the entire paper paragraph by paragraph with worked numerical examples, explicit proof-status caveats, and independently recomputed parameter checks.
+              </p>
             </div>
           </div>
         </div>
