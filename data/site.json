@@ -1,6 +1,7 @@
 {
   "domain": "pqc.rocks",
   "url": "https://pqc.rocks",
+  "repoUrl": "https://github.com/prusnak/pqc.rocks",
   "title": "pqc.rocks — Post-Quantum Cryptography for Bitcoin",
   "tagline": "Mapping the state of post-quantum signature schemes for Bitcoin integration — key sizes, key generation, signing & verification speeds on desktop CPUs and hardware wallets.",
   "lastUpdated": "2026-12-07",
