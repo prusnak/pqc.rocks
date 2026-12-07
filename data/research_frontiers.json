@@ -102,7 +102,8 @@
         "Mitigates long-exposure quantum attacks against resting UTXOs whose public keys would otherwise sit exposed on-chain.",
         "Does not add a post-quantum signature algorithm by itself — it provides the quantum-safe output container where future PQ verification opcodes live.",
         "Short-exposure (mempool) attacks while a transaction awaits confirmation still require a PQ signature opcode."
-      ]
+      ],
+      "sourceIds": ["bip-360"]
     },
     {
       "id": "op-checkshrincs",
@@ -114,7 +115,35 @@
         "Relies exclusively on SHA-256 — the same cryptographic primitive Bitcoin already trusts for Proof-of-Work and Merkle commitments.",
         "Worst-case SHRINCS verification (2,792 SHA-256 compressions) runs 4x–16x faster per byte than BIP-340 Schnorr on SHA-NI CPUs.",
         "Could adopt breakthroughs from shrincspl.us and Bram Cohen's Layered-Ring FTS to shrink the stateless fallback path further before soft-fork lock-in."
-      ]
+      ],
+      "sourceIds": ["eprint-2025-2203", "shrincs-bip"]
+    },
+    {
+      "id": "separate-leaf-types",
+      "badge": "Leaf Architecture",
+      "title": "Separate ECC & PQC Script Leaf Versions",
+      "status": "Delving Bitcoin Proposal (Dec 2026)",
+      "summary": "Pieter Wuille (sipa) proposes splitting future PQ outputs into distinct ECC-world and PQC-world script leaf versions instead of mixing ECC and PQ opcodes inside one leaf.",
+      "details": [
+        "Avoids brittle consensus intent-guessing: mixing OP_CHECKSIG and OP_CHECKSHRINCS in one leaf breaks manual hybrid scripts (ECC AND PQC) once ECC is disabled, risking burned funds.",
+        "Two-world split: ECC-world leaves allow pure ECC only (keeping everyday pre-quantum spends compact and free of PQC key bloat), while unconditional PQC-world leaves serve as the permanent emergency fallback every output is expected to carry.",
+        "Optional sequential hybrids: PQC-world keys select (e.g., via prefix byte) between pure SHRINCS or a black-box sequential combiner — sign msg with ECC, then sign (msg || ECC_sig) with SHRINCS — hedging early PQ implementation bugs while staying non-malleable if PQC holds.",
+        "Cryptographic agility: future schemes introducing stronger assumptions (such as lattices) can live in their own disableable leaf versions with dedicated tripwires, leaving the conservative hash-based leaf unconditional."
+      ],
+      "sourceIds": ["delving-separate-leaves"]
+    },
+    {
+      "id": "ecc-disabling-tripwire",
+      "badge": "Migration & Governance",
+      "title": "ECC Disabling, Tripwires & Transition Trade-offs",
+      "status": "Active Design Debate (Dec 2026)",
+      "summary": "Allowing compact ECC leaves inside new PQ outputs raises a core transition question: how — and under whose trigger — should vulnerable ECC branches eventually be disabled?",
+      "details": [
+        "Three deactivation routes for new PQ outputs (Tidwell & Wuille): (1) an on-chain ECDLP cryptographic Tripwire proof (cleanest, triggered by any cooperative CRQC), (2) miner lockdown via hashrate signaling, or (3) an ecosystem soft fork disabling ECC outright.",
+        "Expected disabling from day one: Wuille and Jonas Nick argue the Tripwire is not primarily a security trigger, but a consensus rule signaling that ECC leaves are temporary — ensuring migrated outputs carry an emergency PQC branch so disabling later avoids the 'freeze or steal' confiscation dilemma.",
+        "Governance & opt-in pushback: Tidwell flags the subjectivity and external pressure on Core and miners if a Tripwire never fires first; Shinobi suggests aliased ECC opcodes to make Tripwire encumbrance opt-in at the application layer."
+      ],
+      "sourceIds": ["delving-separate-leaves", "delving-ecc-disabling"]
     },
     {
       "id": "liquid-simplicity",
@@ -125,7 +154,8 @@
       "details": [
         "Proves hash-based PQ transaction authorization works on a Bitcoin-derived UTXO ledger today without waiting for Bitcoin L1 soft forks.",
         "Directly motivated the SHRINCS-L (w=16, 1,092 B stateful / 4,396 B stateless) parameter set to optimize script execution cost."
-      ]
+      ],
+      "sourceIds": ["shrincs-simplicity"]
     },
     {
       "id": "hash-vs-lattice",
@@ -137,7 +167,8 @@
         "ML-DSA-44 (FIPS 204): ultra-fast signing (<0.5 s HWW, 0.28 ms CPU) and pure integer math, but 3,732 B combined PK+Sig and newer Module-LWE assumptions.",
         "FN-DSA-512 (Falcon): compact (~1,563 B PK+Sig) and blazingly fast verify (~40 us), but 53-bit floating-point FFT sampling is notoriously fragile against hardware wallet side-channel attacks.",
         "Hash-based (SHRINCS / Layered-Ring / SLH-DSA): zero new algebraic assumptions, tiny 32–48 B public keys, trivial constant-time implementation, and shrinking rapidly via 2026 research."
-      ]
+      ],
+      "sourceIds": ["nist-fips-205", "nist-fips-204", "nist-fips-206"]
     }
   ]
 }

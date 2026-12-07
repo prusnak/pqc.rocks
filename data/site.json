@@ -65,6 +65,18 @@
     {
       "term": "SegWit Witness Discount",
       "definition": "Bitcoin consensus weighs witness data (signatures, public keys in Tapscript/P2MR, control blocks) at 1 weight unit (0.25 vB) per byte versus 4 WU (1 vB) for non-witness transaction data, softening — though not eliminating — PQ signature bloat."
+    },
+    {
+      "term": "Script Leaf Separation (ECC vs. PQC)",
+      "definition": "Pieter Wuille's proposal to split future PQ Bitcoin outputs into a disableable ECC-world leaf version (pure ECC for compact everyday spends) and an unconditional PQC-world leaf version (pure or hybrid PQ recovery) to avoid ambiguous script behavior once ECC is disabled."
+    },
+    {
+      "term": "Sequential Hybrid Combiner",
+      "definition": "A black-box hybrid signature construction that signs a message with ECC first, then signs (msg || ECC_sig) with a PQC scheme (such as SHRINCS). Remains unforgeable if either scheme holds and non-malleable as long as the PQC scheme holds."
+    },
+    {
+      "term": "ECC Tripwire",
+      "definition": "A consensus rule allowing anyone to permanently disable ECC spending branches in new PQ outputs by publishing a cryptographic on-chain ECDLP break proof — primarily intended to codify from day one that ECC leaves are temporary and require a PQC backup path."
     }
   ]
 }

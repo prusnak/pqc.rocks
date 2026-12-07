@@ -135,6 +135,24 @@
     "summary": "Bitcoin Improvement Proposal introducing a script-only Merkle root output type (formerly P2QRH) to remove quantum-vulnerable Taproot key-path exposure."
   },
   {
+    "id": "delving-separate-leaves",
+    "category": "forum",
+    "title": "Delving Bitcoin #3288: Separate leaf types for ECC and PQC scripts",
+    "author": "Pieter Wuille (sipa)",
+    "date": "2026-12-06",
+    "url": "https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288",
+    "summary": "Proposes splitting future post-quantum Bitcoin outputs into a disableable ECC-world leaf version and an unconditional PQC-world leaf version supporting pure SHRINCS or sequentially combined SHRINCS+ECC hybrid keys."
+  },
+  {
+    "id": "delving-ecc-disabling",
+    "category": "forum",
+    "title": "Delving Bitcoin #3288 (Posts 7–9): ECC Disabling Routes & Tripwire Trade-offs",
+    "author": "Tidwell, Pieter Wuille, Jonas Nick & Shinobi",
+    "date": "2026-12-07",
+    "url": "https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/7",
+    "summary": "Debates the three routes to disable ECC in new PQ outputs (cryptographic Tripwire proof, miner lockdown, or economic-majority soft fork) and the tension between perceived subjectivity and codifying expected ECC disabling from day one."
+  },
+  {
     "id": "nist-fips-205",
     "category": "standard",
     "title": "NIST FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)",

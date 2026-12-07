@@ -107,6 +107,14 @@ function validateData({ site, schemes, hardwareWallets, frontiers, sources }) {
     errors.push('research_frontiers.json missing shrincsVariants');
   }
 
+  for (const item of frontiers.bitcoinIntegration ?? []) {
+    for (const sid of item.sourceIds ?? []) {
+      if (!sourceIds.has(sid)) {
+        errors.push(`bitcoinIntegration "${item.id}" references unknown sourceId "${sid}"`);
+      }
+    }
+  }
+
   if (errors.length > 0) {
     console.error('Data validation failed:\n - ' + errors.join('\n - '));
     process.exit(1);
@@ -184,6 +192,7 @@ function sourceCategoryLabel(cat) {
     paper: 'Paper',
     repo: 'Code / Spec',
     standard: 'Standard / BIP',
+    forum: 'Forum / Proposal',
     challenge: 'Leaderboard',
   };
   return map[cat] ?? cat;
@@ -1045,8 +1054,14 @@ function renderHtml({ site, schemes, hardwareWallets, frontiers, sources }) {
 
         <div class="mt-7 grid grid-cols-1 md:grid-cols-2 gap-5">
           ${frontiers.bitcoinIntegration
-            .map(
-              (item) => `
+            .map((item) => {
+              const citeLinks = (item.sourceIds ?? [])
+                .map((sid) => {
+                  const idx = sourceIndex.get(sid);
+                  return `<a href="#src-${escapeHtml(sid)}" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[${idx}]</a>`;
+                })
+                .join('');
+              return `
           <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-800 dark:text-amber-300">
@@ -1054,7 +1069,7 @@ function renderHtml({ site, schemes, hardwareWallets, frontiers, sources }) {
               </span>
               <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${escapeHtml(item.status)}</span>
             </div>
-            <h3 class="mt-3 text-lg font-bold text-slate-950 dark:text-white">${escapeHtml(item.title)}</h3>
+            <h3 class="mt-3 text-lg font-bold text-slate-950 dark:text-white">${escapeHtml(item.title)}${citeLinks ? ` <span class="whitespace-nowrap">${citeLinks}</span>` : ''}</h3>
             <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">${escapeHtml(item.summary)}</p>
             <ul class="mt-3.5 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-3.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
               ${item.details
@@ -1064,8 +1079,8 @@ function renderHtml({ site, schemes, hardwareWallets, frontiers, sources }) {
                 )
                 .join('\n')}
             </ul>
-          </article>`
-            )
+          </article>`;
+            })
             .join('\n')}
         </div>
       </div>
