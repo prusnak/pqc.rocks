@@ -117,6 +117,14 @@ function validateData({ site, schemes, hardwareWallets, frontiers, sources }) {
     errors.push('research_frontiers.json missing shrincsVariants');
   }
 
+  if (frontiers.upgradeProposal) {
+    for (const sid of frontiers.upgradeProposal.sourceIds ?? []) {
+      if (!sourceIds.has(sid)) {
+        errors.push(`upgradeProposal "${frontiers.upgradeProposal.id}" references unknown sourceId "${sid}"`);
+      }
+    }
+  }
+
   for (const item of frontiers.bitcoinIntegration ?? []) {
     for (const sid of item.sourceIds ?? []) {
       if (!sourceIds.has(sid)) {
@@ -1069,6 +1077,143 @@ function renderHtml({ site, schemes, hardwareWallets, frontiers, sources }) {
             Hardware wallet readiness is only half the equation: end-to-end quantum protection requires Bitcoin consensus upgrades for both quantum-safe output commitments and script-level signature verification.
           </p>
         </div>
+
+        ${
+          frontiers.upgradeProposal
+            ? (() => {
+                const p = frontiers.upgradeProposal;
+                const pCites = (p.sourceIds ?? [])
+                  .map((sid) => {
+                    const idx = sourceIndex.get(sid);
+                    return `<a href="#src-${escapeHtml(sid)}" class="inline-block px-1 text-[11px] font-mono font-medium text-amber-700 hover:underline dark:text-amber-400">[${idx}]</a>`;
+                  })
+                  .join('');
+                return `
+        <!-- Featured Cryptography Upgrade Blueprint (Delving Bitcoin #3338) -->
+        <article id="upgrade-proposal" class="mt-7 rounded-2xl border border-amber-200/90 dark:border-amber-500/30 bg-amber-50/40 dark:bg-amber-500/[0.06] p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="flex-1 min-w-[260px]">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                ${escapeHtml(p.eyebrow)}
+              </span>
+              <h3 class="mt-1 text-xl sm:text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
+                ${escapeHtml(p.title)}${pCites ? ` <span class="whitespace-nowrap align-middle">${pCites}</span>` : ''}
+              </h3>
+              <div class="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-slate-600 dark:text-slate-400">
+                <span>${escapeHtml(p.authors)}</span>
+                <span class="rounded bg-amber-100/80 dark:bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:text-amber-300">${escapeHtml(p.status)}</span>
+              </div>
+            </div>
+            <a
+              href="${escapeHtml(p.url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shrink-0 rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 px-3.5 py-2 text-xs font-semibold text-white dark:text-slate-950 transition-colors"
+            >
+              Read Delving #3338 ↗
+            </a>
+          </div>
+
+          <p class="mt-3 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300 max-w-4xl">
+            ${escapeHtml(p.summary)}
+          </p>
+
+          <!-- Inline SVG: Proposed P2MR Output & Two-Leaf Architecture (Zero JS) -->
+          <div class="mt-5 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-950/80 p-4 sm:p-5 overflow-x-auto">
+            <svg viewBox="0 0 860 348" class="w-full min-w-[620px] h-auto" role="img" aria-label="Proposed P2MR scriptPubKey Merkle tree with disableable P-521 ECC leaves and unconditional SHRINCS PQC leaves">
+              <!-- Top label & P2MR scriptPubKey -->
+              <text x="160" y="19" class="fill-slate-600 dark:fill-slate-400 font-semibold" style="font-size:11px;">P2MR scriptPubKey</text>
+              <rect x="160" y="27" width="360" height="42" rx="10" class="fill-slate-50 dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" stroke-width="1.8" />
+              <line x1="336" y1="27" x2="336" y2="69" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1.5" />
+              <text x="248" y="52" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 font-mono" style="font-size:11.5px;">new segwit version</text>
+              <text x="428" y="52" text-anchor="middle" class="fill-slate-950 dark:fill-white font-bold" style="font-size:13px;">Merkle root</text>
+
+              <text x="538" y="44" class="fill-slate-600 dark:fill-slate-400" style="font-size:11px;">Script tree as in Taproot (BIP-341),</text>
+              <text x="538" y="60" class="fill-slate-600 dark:fill-slate-400" style="font-size:11px;">but without a key path.</text>
+
+              <!-- Merkle tree branches -->
+              <path d="M428 69 L428 84 L270 84 L270 136" fill="none" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.8" />
+              <path d="M428 84 L530 84 L530 94" fill="none" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.8" />
+
+              <!-- Internal node -->
+              <rect x="494" y="94" width="72" height="22" rx="6" class="fill-slate-50 dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5" />
+              <text x="530" y="109" text-anchor="middle" class="fill-slate-600 dark:fill-slate-300 font-mono" style="font-size:10.5px;">node</text>
+              <text x="578" y="104" class="fill-slate-800 dark:fill-slate-200 font-semibold" style="font-size:11px;">Merkle tree</text>
+              <text x="578" y="117" class="fill-slate-500 dark:fill-slate-400" style="font-size:10.5px;">example with 3 leaves</text>
+
+              <path d="M530 116 L530 126 L430 126 L430 136" fill="none" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.8" />
+              <path d="M530 126 L630 126 L630 136" fill="none" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.8" />
+
+              <!-- Leaves -->
+              <rect x="224" y="136" width="92" height="26" rx="7" class="fill-amber-50/70 dark:fill-amber-500/10 stroke-amber-500" stroke-width="1.8" stroke-dasharray="5 3" />
+              <text x="270" y="153" text-anchor="middle" class="fill-amber-900 dark:fill-amber-300 font-mono font-semibold" style="font-size:11px;">leaf (a)</text>
+
+              <rect x="384" y="136" width="92" height="26" rx="7" class="fill-amber-50/70 dark:fill-amber-500/10 stroke-amber-500" stroke-width="1.8" stroke-dasharray="5 3" />
+              <text x="430" y="153" text-anchor="middle" class="fill-amber-900 dark:fill-amber-300 font-mono font-semibold" style="font-size:11px;">leaf (a)</text>
+
+              <rect x="584" y="136" width="92" height="26" rx="7" class="fill-emerald-50/70 dark:fill-emerald-500/10 stroke-emerald-600 dark:stroke-emerald-400" stroke-width="1.8" />
+              <text x="630" y="153" text-anchor="middle" class="fill-emerald-900 dark:fill-emerald-300 font-mono font-semibold" style="font-size:11px;">leaf (b)</text>
+
+              <!-- Caption -->
+              <text x="430" y="185" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 font-semibold" style="font-size:11px;">Two distinct script leaf versions:</text>
+
+              <!-- Leaf version (a): ECC leaves -->
+              <rect x="16" y="200" width="400" height="136" rx="12" class="fill-amber-50/50 dark:fill-amber-500/10 stroke-amber-500" stroke-width="1.8" stroke-dasharray="6 4" />
+              <text x="32" y="223" class="fill-slate-950 dark:fill-white font-bold" style="font-size:13px;">Leaf version (a)</text>
+              <rect x="312" y="209" width="88" height="20" rx="10" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700" stroke-width="1.2" />
+              <text x="356" y="223" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 font-semibold" style="font-size:10px;">ECC leaves</text>
+
+              <text x="32" y="242" class="fill-slate-600 dark:fill-slate-400" style="font-size:10.5px;">Checksig opcodes use only:</text>
+              <rect x="32" y="250" width="142" height="24" rx="12" class="fill-amber-100/80 dark:fill-amber-500/20 stroke-amber-600 dark:stroke-amber-400" stroke-width="1.5" />
+              <text x="103" y="266" text-anchor="middle" class="fill-amber-900 dark:fill-amber-200 font-mono font-bold" style="font-size:11px;">P-521 (secp521r1)</text>
+
+              <line x1="32" y1="294" x2="400" y2="294" class="stroke-amber-300/80 dark:stroke-amber-500/30" stroke-width="1" />
+              <text x="32" y="311" class="fill-amber-800 dark:fill-amber-300 font-bold" style="font-size:11.5px;">May be disabled in the future</text>
+              <text x="32" y="326" class="fill-slate-600 dark:fill-slate-400" style="font-size:10.5px;">Tripwire on a P-521 NUMS point (or later soft fork).</text>
+
+              <!-- Leaf version (b): PQC leaves -->
+              <rect x="444" y="200" width="400" height="136" rx="12" class="fill-emerald-50/50 dark:fill-emerald-500/10 stroke-emerald-600/80 dark:stroke-emerald-400/80" stroke-width="1.8" />
+              <text x="460" y="223" class="fill-slate-950 dark:fill-white font-bold" style="font-size:13px;">Leaf version (b)</text>
+              <rect x="740" y="209" width="88" height="20" rx="10" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700" stroke-width="1.2" />
+              <text x="784" y="223" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 font-semibold" style="font-size:10px;">PQC leaves</text>
+
+              <text x="460" y="242" class="fill-slate-600 dark:fill-slate-400" style="font-size:10.5px;">Checksig opcodes use:</text>
+              <rect x="460" y="250" width="88" height="24" rx="12" class="fill-emerald-100/80 dark:fill-emerald-500/20 stroke-emerald-600 dark:stroke-emerald-400" stroke-width="1.5" />
+              <text x="504" y="266" text-anchor="middle" class="fill-emerald-900 dark:fill-emerald-200 font-mono font-bold" style="font-size:11px;">SHRINCS</text>
+
+              <text x="562" y="266" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" style="font-size:11px;">or</text>
+
+              <!-- Hybrid pill: P-521 + SHRINCS -->
+              <path d="M588 250 H644 V274 H588 A12 12 0 0 1 588 250 Z" class="fill-amber-100/80 dark:fill-amber-500/20 stroke-amber-600 dark:stroke-amber-400" stroke-width="1.5" />
+              <text x="611" y="266" text-anchor="middle" class="fill-amber-900 dark:fill-amber-200 font-mono font-bold" style="font-size:11px;">P-521</text>
+              <rect x="644" y="250" width="24" height="24" class="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5" />
+              <text x="656" y="266" text-anchor="middle" class="fill-slate-800 dark:fill-slate-200 font-mono font-bold" style="font-size:12px;">+</text>
+              <path d="M668 250 H750 A12 12 0 0 1 750 274 H668 Z" class="fill-emerald-100/80 dark:fill-emerald-500/20 stroke-emerald-600 dark:stroke-emerald-400" stroke-width="1.5" />
+              <text x="714" y="266" text-anchor="middle" class="fill-emerald-900 dark:fill-emerald-200 font-mono font-bold" style="font-size:11px;">SHRINCS</text>
+              <text x="669" y="286" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" style="font-size:9.5px;">hybrid: both signatures must verify</text>
+
+              <line x1="460" y1="294" x2="828" y2="294" class="stroke-emerald-300/80 dark:stroke-emerald-500/30" stroke-width="1" />
+              <text x="460" y="311" class="fill-emerald-800 dark:fill-emerald-300 font-bold" style="font-size:11.5px;">Unaffected by the tripwire</text>
+              <text x="460" y="326" class="fill-slate-600 dark:fill-slate-400" style="font-size:10.5px;">Every tree/wallet must carry a PQC leaf for recovery.</text>
+            </svg>
+          </div>
+
+          <!-- Key Design Rationale (2x2 Grid) -->
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            ${p.rationale
+              .map(
+                (r) => `
+            <div class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/85 p-4">
+              <h4 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(r.question)}</h4>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">${escapeHtml(r.answer)}</p>
+            </div>`
+              )
+              .join('\n')}
+          </div>
+        </article>`;
+              })()
+            : ''
+        }
 
         <div class="mt-7 grid grid-cols-1 md:grid-cols-2 gap-5">
           ${frontiers.bitcoinIntegration

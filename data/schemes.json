@@ -96,8 +96,8 @@
     "status": "Draft BIP Spec",
     "bitcoinFit": "high",
     "highlight": true,
-    "summary": "Formal draft BIP specification (SHRINCS/shrincs-bip) pairing a 548-byte minimum stateful path with a 5,777-byte stateless fallback (2^40-style SLH-DSA variant) under a single 48-byte public key. Serves as the baseline for the shrincspl.us challenge.",
-    "sourceIds": ["shrincs-bip", "shrincs-cpp", "blockstream-shrincspl-blog", "x-blockstream-shrincspl"]
+    "summary": "Formal draft BIP specification (SHRINCS/shrincs-bip) pairing a 548-byte minimum stateful path with a 5,777-byte stateless fallback (matching FIPS 205 algorithms for PQ HSM compatibility) under a single 48-byte public key. Chosen as the permanent PQ cornerstone in the Dec 2026 Bitcoin cryptography upgrade design and baseline for the shrincspl.us challenge.",
+    "sourceIds": ["shrincs-bip", "shrincs-cpp", "blockstream-shrincspl-blog", "x-blockstream-shrincspl", "delving-crypto-upgrade"]
   },
   {
     "id": "shrincs-l",

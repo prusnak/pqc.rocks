@@ -153,6 +153,15 @@
     "summary": "Bitcoin Improvement Proposal introducing a script-only Merkle root output type (formerly P2QRH) to remove quantum-vulnerable Taproot key-path exposure."
   },
   {
+    "id": "delving-crypto-upgrade",
+    "category": "forum",
+    "title": "Delving Bitcoin #3338: Design for a Bitcoin cryptography upgrade",
+    "author": "Antoine Poinsot (with Andrew, Cory, Greg, Jonas, Matt, Michael, Murch, Pieter & Tim)",
+    "date": "2026-12-07",
+    "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+    "summary": "High-level Bitcoin consensus upgrade design combining a P2MR-like script Merkle tree, disableable P-521 (secp521r1) ECC leaves guarded by a NUMS-point Tripwire, and unconditional PQC leaves supporting SHRINCS or hybrid P-521+SHRINCS."
+  },
+  {
     "id": "delving-separate-leaves",
     "category": "forum",
     "title": "Delving Bitcoin #3288: Separate leaf types for ECC and PQC scripts",

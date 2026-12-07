@@ -91,6 +91,34 @@
       "note": "948 B ring FTS + 1,612 B hypertree — near ML-DSA-44 (2,420 B) with pure SHA-256"
     }
   ],
+  "upgradeProposal": {
+    "id": "delving-3338",
+    "eyebrow": "Featured Proposal · Delving Bitcoin #3338 (Dec 7, 2026)",
+    "title": "Design for a Bitcoin Cryptography Upgrade: P2MR + SHRINCS + P-521",
+    "authors": "Antoine Poinsot with Andrew, Cory, Greg, Jonas, Matt, Michael, Murch, Pieter & Tim",
+    "status": "High-Level Design → BIP Drafts & Code",
+    "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+    "summary": "Ten Bitcoin developers unveiled a concrete high-level consensus upgrade design — preparing BIP drafts and code in response to eroding confidence in secp256k1's ECDLP following Dec 2026 cryptanalysis claims. It anchors long-term security on SHA-256 hash-based SHRINCS while offering a disableable P-521 (secp521r1) ECC path inside a P2MR-like script Merkle tree to ease wallet adoption.",
+    "rationale": [
+      {
+        "question": "Why P-521 instead of secp256k1 or P-384?",
+        "answer": "Retains compact signatures, homomorphic BIP-32 xpub derivation, and 15+ years of ECC tooling while dropping secp256k1 (which risks needing rapid disabling). P-521 is the largest standardized prime-field curve — chosen over P-384 to maximize safety margin, avoid dual-curve disabling overhead, and backed by Dec 2026 findings clarifying its parameter origins."
+      },
+      {
+        "question": "Why SHRINCS (+ optional P-521 hybrid) instead of ML-DSA now?",
+        "answer": "SHRINCS relies exclusively on SHA-256: up to 5,777 B stateless (matching FIPS 205 algorithms so PQ HSMs can sign Bitcoin transactions) and down to 548 B stateful. An optional P-521+SHRINCS hybrid inside PQC leaves hedges early stateful wallet bugs on a compressed timeline, while lattice schemes are deferred due to recent cryptanalysis and relative youth."
+      },
+      {
+        "question": "Why P2MR instead of a Taproot construction?",
+        "answer": "SegWit forbids witness data on non-SegWit outputs and caps witness programs at 40 bytes. Because secp256k1 is omitted, a Taproot key-path construction is infeasible without a hard fork or a new SegWit-like soft fork (requiring a new wtxid format, P2P messages, and transaction serialization)."
+      },
+      {
+        "question": "Tripwire & legacy outputs stance",
+        "answer": "A Tripwire on a P-521 NUMS point codifies into consensus that ECC leaves are temporary — a game-theoretical incentive ensuring every wallet includes a SHRINCS PQC leaf so future P-521 disabling avoids confiscation. The proposal is explicitly orthogonal to freezing or burning vulnerable legacy outputs."
+      }
+    ],
+    "sourceIds": ["delving-crypto-upgrade", "delving-separate-leaves", "shrincs-bip", "bip-360"]
+  },
   "bitcoinIntegration": [
     {
       "id": "bip-360",
@@ -126,11 +154,11 @@
       "summary": "Pieter Wuille (sipa) proposes splitting future PQ outputs into distinct ECC-world and PQC-world script leaf versions instead of mixing ECC and PQ opcodes inside one leaf.",
       "details": [
         "Avoids brittle consensus intent-guessing: mixing OP_CHECKSIG and OP_CHECKSHRINCS in one leaf breaks manual hybrid scripts (ECC AND PQC) once ECC is disabled, risking burned funds.",
-        "Two-world split: ECC-world leaves allow pure ECC only (keeping everyday pre-quantum spends compact and free of PQC key bloat), while unconditional PQC-world leaves serve as the permanent emergency fallback every output is expected to carry.",
+        "Two-world split: ECC-world leaves allow pure ECC only (keeping everyday pre-quantum spends compact and free of PQC key bloat), while unconditional PQC-world leaves serve as the permanent emergency fallback every output is expected to carry — directly adopted in Delving #3338 with P-521 and SHRINCS.",
         "Optional sequential hybrids: PQC-world keys select (e.g., via prefix byte) between pure SHRINCS or a black-box sequential combiner — sign msg with ECC, then sign (msg || ECC_sig) with SHRINCS — hedging early PQ implementation bugs while staying non-malleable if PQC holds.",
         "Cryptographic agility: future schemes introducing stronger assumptions (such as lattices) can live in their own disableable leaf versions with dedicated tripwires, leaving the conservative hash-based leaf unconditional."
       ],
-      "sourceIds": ["delving-separate-leaves"]
+      "sourceIds": ["delving-separate-leaves", "delving-crypto-upgrade"]
     },
     {
       "id": "ecc-disabling-tripwire",
@@ -140,10 +168,10 @@
       "summary": "Allowing compact ECC leaves inside new PQ outputs raises a core transition question: how — and under whose trigger — should vulnerable ECC branches eventually be disabled?",
       "details": [
         "Three deactivation routes for new PQ outputs (Tidwell & Wuille): (1) an on-chain ECDLP cryptographic Tripwire proof (cleanest, triggered by any cooperative CRQC), (2) miner lockdown via hashrate signaling, or (3) an ecosystem soft fork disabling ECC outright.",
-        "Expected disabling from day one: Wuille and Jonas Nick argue the Tripwire is not primarily a security trigger, but a consensus rule signaling that ECC leaves are temporary — ensuring migrated outputs carry an emergency PQC branch so disabling later avoids the 'freeze or steal' confiscation dilemma.",
+        "Expected disabling from day one: Wuille and Jonas Nick argue the Tripwire is not primarily a security trigger, but a consensus rule signaling that ECC leaves are temporary — instantiated in Delving #3338 via a P-521 NUMS-point Tripwire so migrated outputs carry a SHRINCS branch and future disabling avoids confiscation (while remaining orthogonal to freezing legacy outputs).",
         "Governance & opt-in pushback: Tidwell flags the subjectivity and external pressure on Core and miners if a Tripwire never fires first; Shinobi suggests aliased ECC opcodes to make Tripwire encumbrance opt-in at the application layer."
       ],
-      "sourceIds": ["delving-separate-leaves", "delving-ecc-disabling"]
+      "sourceIds": ["delving-separate-leaves", "delving-ecc-disabling", "delving-crypto-upgrade"]
     },
     {
       "id": "liquid-simplicity",

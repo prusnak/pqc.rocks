@@ -68,7 +68,7 @@
     },
     {
       "term": "Script Leaf Separation (ECC vs. PQC)",
-      "definition": "Pieter Wuille's proposal to split future PQ Bitcoin outputs into a disableable ECC-world leaf version (pure ECC for compact everyday spends) and an unconditional PQC-world leaf version (pure or hybrid PQ recovery) to avoid ambiguous script behavior once ECC is disabled."
+      "definition": "Architecture proposed by Pieter Wuille (#3288) and adopted in the Dec 2026 upgrade design (#3338) splitting future PQ Bitcoin outputs into a disableable ECC leaf version (P-521 only for compact spends and BIP-32 xpubs) and an unconditional PQC leaf version (pure SHRINCS or hybrid P-521+SHRINCS) to avoid ambiguous script behavior once ECC is disabled."
     },
     {
       "term": "Sequential Hybrid Combiner",
@@ -76,7 +76,7 @@
     },
     {
       "term": "ECC Tripwire",
-      "definition": "A consensus rule allowing anyone to permanently disable ECC spending branches in new PQ outputs by publishing a cryptographic on-chain ECDLP break proof — primarily intended to codify from day one that ECC leaves are temporary and require a PQC backup path."
+      "definition": "A consensus rule allowing anyone to permanently disable ECC spending branches in new PQ outputs by publishing an on-chain ECDLP break proof (e.g., against a P-521 NUMS point in Delving #3338) — a game-theoretical mechanism codifying from day one that ECC leaves are temporary and require a PQC backup path."
     }
   ]
 }
