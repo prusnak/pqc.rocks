@@ -18,10 +18,12 @@ pqc.rocks/
 │   └── sources.json            # Numbered primary references (X posts, blogs, papers, repos, FIPS/BIPs)
 ├── src/
 │   ├── build.mjs               # Zero-dependency Node ESM generator (validates JSON -> renders index.html)
+│   ├── generate-social.mjs     # Renders 1200x630 Open Graph / X preview screenshot (og-image.png) via Chrome
 │   └── input.css               # Tailwind CSS v4 entry (@import "tailwindcss", dark variant, print & no-JS rules)
 ├── enhance.js                  # Optional progressive-enhancement JS (theme toggle, table sort/filter, tx calculator)
 ├── index.html                  # GENERATED static single-page site (committed for direct static hosting)
 ├── styles.css                  # GENERATED minified Tailwind CSS (committed for direct static hosting)
+├── og-image.png                # GENERATED 1200x630 social preview image for X / Open Graph
 ├── favicon.svg                 # Site icon
 ├── CNAME                       # Custom domain ("pqc.rocks")
 ├── package.json                # Build & check scripts
@@ -89,6 +91,9 @@ npm install
 
 # Full build: validate JSON -> generate index.html -> compile minified styles.css
 npm run build
+
+# Regenerate 1200x630 X / Open Graph social preview screenshot (og-image.png)
+npm run build:social
 
 # Verify JSON referential integrity and confirm index.html is in sync with data/*.json
 npm run check

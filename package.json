@@ -7,6 +7,7 @@
   "scripts": {
     "build:html": "node src/build.mjs",
     "build:css": "tailwindcss -i src/input.css -o styles.css --minify",
+    "build:social": "node src/generate-social.mjs",
     "build": "npm run build:html && npm run build:css",
     "check": "node src/build.mjs --check",
     "serve": "python3 -m http.server 8080"

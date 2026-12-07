@@ -15,14 +15,15 @@ Single-page technical reference mapping the state of post-quantum signature sche
 
 ```bash
 npm install
-npm run build   # Generates index.html from data/*.json and compiles minified Tailwind CSS to styles.css
-npm run check   # Validates JSON schemas/source links and verifies index.html is up to date
-npm run serve   # Local static preview at http://localhost:8080
+npm run build        # Generates index.html from data/*.json and compiles minified Tailwind CSS to styles.css
+npm run build:social # Renders 1200x630 Open Graph / X preview screenshot (og-image.png) via headless Chrome
+npm run check        # Validates JSON schemas/source links and verifies index.html is up to date
+npm run serve        # Local static preview at http://localhost:8080
 ```
 
 ## Hosting (`pqc.rocks`)
 
-The root directory contains prebuilt static assets (`index.html`, `styles.css`, `enhance.js`, `favicon.svg`, `CNAME`) and works completely without JavaScript. Deploy directly to GitHub Pages, Cloudflare Pages, Netlify, or any static web server pointing to `pqc.rocks`.
+The root directory contains prebuilt static assets (`index.html`, `styles.css`, `enhance.js`, `favicon.svg`, `og-image.png`, `CNAME`) and works completely without JavaScript. Deploy directly to GitHub Pages, Cloudflare Pages, Netlify, or any static web server pointing to `pqc.rocks`.
 
 ## Editing with AI
 

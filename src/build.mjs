@@ -470,6 +470,10 @@ function renderHtml({ site, schemes, hardwareWallets, frontiers, sources }) {
     }))
   );
 
+  const socialImageUrl = `${site.url.replace(/\/$/, '')}/og-image.png`;
+  const socialImageAlt =
+    'pqc.rocks — Post-Quantum Cryptography for Bitcoin: SHRINCS, Layered-Ring FTS, hardware wallet benchmarks, and witness footprint comparison.';
+
   return `<!DOCTYPE html>
 <html lang="en" class="scroll-pt-20">
 <head>
@@ -478,11 +482,21 @@ function renderHtml({ site, schemes, hardwareWallets, frontiers, sources }) {
   <title>${escapeHtml(site.title)}</title>
   <meta name="description" content="${escapeHtml(site.tagline)}" />
   <link rel="canonical" href="${escapeHtml(site.url)}/" />
+  <meta property="og:site_name" content="${escapeHtml(site.domain)}" />
   <meta property="og:title" content="${escapeHtml(site.title)}" />
   <meta property="og:description" content="${escapeHtml(site.tagline)}" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="${escapeHtml(site.url)}/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="${escapeHtml(socialImageUrl)}" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${escapeHtml(socialImageAlt)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(site.title)}" />
+  <meta name="twitter:description" content="${escapeHtml(site.tagline)}" />
+  <meta name="twitter:image" content="${escapeHtml(socialImageUrl)}" />
+  <meta name="twitter:image:alt" content="${escapeHtml(socialImageAlt)}" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./styles.css" />
   <script>
@@ -1122,12 +1136,17 @@ function main() {
       console.error('index.html does not exist. Run `npm run build`.');
       process.exit(1);
     }
+    const socialImagePath = path.join(ROOT, 'og-image.png');
+    if (!fs.existsSync(socialImagePath)) {
+      console.error('og-image.png does not exist. Run `npm run build:social`.');
+      process.exit(1);
+    }
     const current = fs.readFileSync(outPath, 'utf8');
     if (current !== html) {
       console.error('index.html is out of sync with data/*.json. Run `npm run build`.');
       process.exit(1);
     }
-    console.log('Check passed: data/*.json valid and index.html is up to date.');
+    console.log('Check passed: data/*.json valid, index.html is up to date, and og-image.png exists.');
     return;
   }
 
