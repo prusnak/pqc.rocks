@@ -4,7 +4,7 @@
   "repoUrl": "https://github.com/prusnak/pqc.rocks",
   "title": "pqc.rocks — Post-Quantum Cryptography for Bitcoin",
   "tagline": "Mapping the state of post-quantum signature schemes for Bitcoin integration — key sizes, key generation, signing & verification speeds on desktop CPUs and hardware wallets.",
-  "lastUpdated": "2026-12-08",
+  "lastUpdated": "2026-12-09",
   "bitcoinModel": {
     "blockWeightLimit": 4000000,
     "blockVBytes": 1000000,
@@ -68,7 +68,7 @@
     },
     {
       "term": "Script Leaf Separation (ECC vs. PQC)",
-      "definition": "Architecture proposed by Pieter Wuille (#3288) and adopted in the Dec 2026 upgrade design (#3338) splitting future PQ Bitcoin outputs into a disableable ECC leaf version (P-521 only for compact spends and BIP-32 xpubs) and an unconditional PQC leaf version (pure SHRINCS or hybrid P-521+SHRINCS) to avoid ambiguous script behavior once ECC is disabled."
+      "definition": "Architecture proposed by Pieter Wuille (#3288) and adopted in the Dec 2026 upgrade design (#3338) splitting future PQ Bitcoin outputs into an unconditional PQC leaf version (SHRINCS, SHRINCS+P-521, or SHRINCS+P-521+secp256k1) and a disableable ECC leaf version (P-521 or P-521+secp256k1 for compact spends and BIP-32 xpubs) to avoid ambiguous script behavior once ECC is disabled."
     },
     {
       "term": "Sequential Hybrid Combiner",

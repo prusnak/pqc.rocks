@@ -157,9 +157,18 @@
     "category": "forum",
     "title": "Delving Bitcoin #3338: Design for a Bitcoin cryptography upgrade",
     "author": "Antoine Poinsot (with Andrew, Cory, Greg, Jonas, Matt, Michael, Murch, Pieter & Tim)",
-    "date": "2026-12-07",
+    "date": "2026-12-07 (edited 2026-12-08)",
     "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
-    "summary": "High-level Bitcoin consensus upgrade design combining a P2MR-like script Merkle tree, disableable P-521 (secp521r1) ECC leaves guarded by a NUMS-point Tripwire, and unconditional PQC leaves supporting SHRINCS or hybrid P-521+SHRINCS."
+    "summary": "High-level Bitcoin consensus upgrade design combining a P2MR-like script Merkle tree, unconditional PQC leaves (SHRINCS, SHRINCS+P-521, or SHRINCS+P-521+secp256k1), and disableable ECC leaves (P-521 or P-521+secp256k1) guarded by a P-521 NUMS-point Tripwire. Edited Dec 8 to add additive secp256k1 hybrids to both leaf versions while keeping standalone secp256k1 excluded."
+  },
+  {
+    "id": "delving-crypto-upgrade-secp256k1",
+    "category": "forum",
+    "title": "Delving Bitcoin #3338 (Post #65): Adding Hybrid secp256k1 Options to Both Leaf Versions",
+    "author": "Antoine Poinsot",
+    "date": "2026-12-09",
+    "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/65",
+    "summary": "Explains the Dec 8 design revision adding additive P-521+secp256k1 (ECC leaf) and SHRINCS+P-521+secp256k1 (PQC leaf) hybrids so wallets need not rely solely on cryptography new to Bitcoin, while continuing to exclude standalone secp256k1."
   },
   {
     "id": "delving-separate-leaves",

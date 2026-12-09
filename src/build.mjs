@@ -1120,7 +1120,7 @@ function renderHtml({ site, schemes, hardwareWallets, frontiers, sources }) {
 
           <!-- Inline SVG: Proposed P2MR Output & Two-Leaf Architecture (Zero JS) -->
           <div class="mt-5 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-950/80 p-4 sm:p-5 overflow-x-auto">
-            <svg viewBox="0 0 860 348" class="w-full min-w-[620px] h-auto" role="img" aria-label="Proposed P2MR scriptPubKey Merkle tree with disableable P-521 ECC leaves and unconditional SHRINCS PQC leaves">
+            <svg viewBox="0 0 860 444" class="w-full min-w-[620px] h-auto" role="img" aria-label="Proposed P2MR scriptPubKey Merkle tree with unconditional PQC leaves (SHRINCS, SHRINCS+P-521, or SHRINCS+P-521+secp256k1) and disableable ECC leaves (P-521 or P-521+secp256k1)">
               <!-- Top label & P2MR scriptPubKey -->
               <text x="160" y="19" class="fill-slate-600 dark:fill-slate-400 font-semibold" style="font-size:11px;">P2MR scriptPubKey</text>
               <rect x="160" y="27" width="360" height="42" rx="10" class="fill-slate-50 dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" stroke-width="1.8" />
@@ -1132,69 +1132,106 @@ function renderHtml({ site, schemes, hardwareWallets, frontiers, sources }) {
               <text x="538" y="60" class="fill-slate-600 dark:fill-slate-400" style="font-size:11px;">but without a key path.</text>
 
               <!-- Merkle tree branches -->
-              <path d="M428 69 L428 84 L270 84 L270 136" fill="none" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.8" />
-              <path d="M428 84 L530 84 L530 94" fill="none" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.8" />
+              <path d="M428 69 L428 84 L320 84 L320 94" fill="none" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.8" />
+              <path d="M428 84 L560 84 L560 136" fill="none" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.8" />
 
               <!-- Internal node -->
-              <rect x="494" y="94" width="72" height="22" rx="6" class="fill-slate-50 dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5" />
-              <text x="530" y="109" text-anchor="middle" class="fill-slate-600 dark:fill-slate-300 font-mono" style="font-size:10.5px;">node</text>
-              <text x="578" y="104" class="fill-slate-800 dark:fill-slate-200 font-semibold" style="font-size:11px;">Merkle tree</text>
-              <text x="578" y="117" class="fill-slate-500 dark:fill-slate-400" style="font-size:10.5px;">example with 3 leaves</text>
+              <rect x="284" y="94" width="72" height="22" rx="6" class="fill-slate-50 dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5" />
+              <text x="320" y="109" text-anchor="middle" class="fill-slate-600 dark:fill-slate-300 font-mono" style="font-size:10.5px;">node</text>
+              <text x="580" y="104" class="fill-slate-800 dark:fill-slate-200 font-semibold" style="font-size:11px;">Merkle tree</text>
+              <text x="580" y="117" class="fill-slate-500 dark:fill-slate-400" style="font-size:10.5px;">example with 3 leaves</text>
 
-              <path d="M530 116 L530 126 L430 126 L430 136" fill="none" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.8" />
-              <path d="M530 126 L630 126 L630 136" fill="none" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.8" />
+              <path d="M320 116 L320 126 L240 126 L240 136" fill="none" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.8" />
+              <path d="M320 126 L400 126 L400 136" fill="none" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.8" />
 
               <!-- Leaves -->
-              <rect x="224" y="136" width="92" height="26" rx="7" class="fill-amber-50/70 dark:fill-amber-500/10 stroke-amber-500" stroke-width="1.8" stroke-dasharray="5 3" />
-              <text x="270" y="153" text-anchor="middle" class="fill-amber-900 dark:fill-amber-300 font-mono font-semibold" style="font-size:11px;">leaf (a)</text>
+              <rect x="194" y="136" width="92" height="26" rx="7" class="fill-emerald-50/70 dark:fill-emerald-500/10 stroke-emerald-600 dark:stroke-emerald-400" stroke-width="1.8" />
+              <text x="240" y="153" text-anchor="middle" class="fill-emerald-900 dark:fill-emerald-300 font-mono font-semibold" style="font-size:11px;">leaf (a)</text>
 
-              <rect x="384" y="136" width="92" height="26" rx="7" class="fill-amber-50/70 dark:fill-amber-500/10 stroke-amber-500" stroke-width="1.8" stroke-dasharray="5 3" />
-              <text x="430" y="153" text-anchor="middle" class="fill-amber-900 dark:fill-amber-300 font-mono font-semibold" style="font-size:11px;">leaf (a)</text>
+              <rect x="354" y="136" width="92" height="26" rx="7" class="fill-amber-50/70 dark:fill-amber-500/10 stroke-amber-500" stroke-width="1.8" stroke-dasharray="5 3" />
+              <text x="400" y="153" text-anchor="middle" class="fill-amber-900 dark:fill-amber-300 font-mono font-semibold" style="font-size:11px;">leaf (b)</text>
 
-              <rect x="584" y="136" width="92" height="26" rx="7" class="fill-emerald-50/70 dark:fill-emerald-500/10 stroke-emerald-600 dark:stroke-emerald-400" stroke-width="1.8" />
-              <text x="630" y="153" text-anchor="middle" class="fill-emerald-900 dark:fill-emerald-300 font-mono font-semibold" style="font-size:11px;">leaf (b)</text>
+              <rect x="514" y="136" width="92" height="26" rx="7" class="fill-amber-50/70 dark:fill-amber-500/10 stroke-amber-500" stroke-width="1.8" stroke-dasharray="5 3" />
+              <text x="560" y="153" text-anchor="middle" class="fill-amber-900 dark:fill-amber-300 font-mono font-semibold" style="font-size:11px;">leaf (b)</text>
 
               <!-- Caption -->
-              <text x="430" y="185" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 font-semibold" style="font-size:11px;">Two distinct script leaf versions:</text>
+              <text x="430" y="184" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 font-semibold" style="font-size:11px;">The following leaf versions exist (updated Dec 8, 2026):</text>
 
-              <!-- Leaf version (a): ECC leaves -->
-              <rect x="16" y="200" width="400" height="136" rx="12" class="fill-amber-50/50 dark:fill-amber-500/10 stroke-amber-500" stroke-width="1.8" stroke-dasharray="6 4" />
-              <text x="32" y="223" class="fill-slate-950 dark:fill-white font-bold" style="font-size:13px;">Leaf version (a)</text>
-              <rect x="312" y="209" width="88" height="20" rx="10" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700" stroke-width="1.2" />
-              <text x="356" y="223" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 font-semibold" style="font-size:10px;">ECC leaves</text>
+              <!-- Leaf version (a): PQC leaves -->
+              <rect x="16" y="198" width="404" height="208" rx="12" class="fill-emerald-50/50 dark:fill-emerald-500/10 stroke-emerald-600/80 dark:stroke-emerald-400/80" stroke-width="1.8" />
+              <text x="32" y="222" class="fill-slate-950 dark:fill-white font-bold" style="font-size:13px;">Leaf version (a)</text>
+              <rect x="316" y="208" width="88" height="20" rx="10" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700" stroke-width="1.2" />
+              <text x="360" y="222" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 font-semibold" style="font-size:10px;">PQC leaves</text>
 
-              <text x="32" y="242" class="fill-slate-600 dark:fill-slate-400" style="font-size:10.5px;">Checksig opcodes use only:</text>
-              <rect x="32" y="250" width="142" height="24" rx="12" class="fill-amber-100/80 dark:fill-amber-500/20 stroke-amber-600 dark:stroke-amber-400" stroke-width="1.5" />
-              <text x="103" y="266" text-anchor="middle" class="fill-amber-900 dark:fill-amber-200 font-mono font-bold" style="font-size:11px;">P-521 (secp521r1)</text>
+              <text x="32" y="242" class="fill-slate-600 dark:fill-slate-400" style="font-size:10.5px;">Checksig opcodes use:</text>
 
-              <line x1="32" y1="294" x2="400" y2="294" class="stroke-amber-300/80 dark:stroke-amber-500/30" stroke-width="1" />
-              <text x="32" y="311" class="fill-amber-800 dark:fill-amber-300 font-bold" style="font-size:11.5px;">May be disabled in the future</text>
-              <text x="32" y="326" class="fill-slate-600 dark:fill-slate-400" style="font-size:10.5px;">Tripwire on a P-521 NUMS point (or later soft fork).</text>
+              <!-- Option 1: SHRINCS -->
+              <rect x="56" y="250" width="84" height="24" rx="12" class="fill-emerald-100/80 dark:fill-emerald-500/20 stroke-emerald-600 dark:stroke-emerald-400" stroke-width="1.5" />
+              <text x="98" y="266" text-anchor="middle" class="fill-emerald-900 dark:fill-emerald-200 font-mono font-bold" style="font-size:11px;">SHRINCS</text>
 
-              <!-- Leaf version (b): PQC leaves -->
-              <rect x="444" y="200" width="400" height="136" rx="12" class="fill-emerald-50/50 dark:fill-emerald-500/10 stroke-emerald-600/80 dark:stroke-emerald-400/80" stroke-width="1.8" />
-              <text x="460" y="223" class="fill-slate-950 dark:fill-white font-bold" style="font-size:13px;">Leaf version (b)</text>
-              <rect x="740" y="209" width="88" height="20" rx="10" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700" stroke-width="1.2" />
-              <text x="784" y="223" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 font-semibold" style="font-size:10px;">PQC leaves</text>
+              <!-- Option 2: SHRINCS + P-521 -->
+              <text x="32" y="298" class="fill-slate-500 dark:fill-slate-400" style="font-size:11px;">or</text>
+              <path d="M68 282 H140 V306 H68 A12 12 0 0 1 68 282 Z" class="fill-emerald-100/80 dark:fill-emerald-500/20 stroke-emerald-600 dark:stroke-emerald-400" stroke-width="1.5" />
+              <text x="98" y="298" text-anchor="middle" class="fill-emerald-900 dark:fill-emerald-200 font-mono font-bold" style="font-size:11px;">SHRINCS</text>
+              <rect x="140" y="282" width="24" height="24" class="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5" />
+              <text x="152" y="298" text-anchor="middle" class="fill-slate-800 dark:fill-slate-200 font-mono font-bold" style="font-size:12px;">+</text>
+              <path d="M164 282 H222 A12 12 0 0 1 222 306 H164 Z" class="fill-amber-100/80 dark:fill-amber-500/20 stroke-amber-600 dark:stroke-amber-400" stroke-width="1.5" />
+              <text x="198" y="298" text-anchor="middle" class="fill-amber-900 dark:fill-amber-200 font-mono font-bold" style="font-size:11px;">P-521</text>
 
-              <text x="460" y="242" class="fill-slate-600 dark:fill-slate-400" style="font-size:10.5px;">Checksig opcodes use:</text>
-              <rect x="460" y="250" width="88" height="24" rx="12" class="fill-emerald-100/80 dark:fill-emerald-500/20 stroke-emerald-600 dark:stroke-emerald-400" stroke-width="1.5" />
-              <text x="504" y="266" text-anchor="middle" class="fill-emerald-900 dark:fill-emerald-200 font-mono font-bold" style="font-size:11px;">SHRINCS</text>
+              <!-- Option 3: SHRINCS + P-521 + secp256k1 -->
+              <text x="32" y="330" class="fill-slate-500 dark:fill-slate-400" style="font-size:11px;">or</text>
+              <path d="M68 314 H140 V338 H68 A12 12 0 0 1 68 314 Z" class="fill-emerald-100/80 dark:fill-emerald-500/20 stroke-emerald-600 dark:stroke-emerald-400" stroke-width="1.5" />
+              <text x="98" y="330" text-anchor="middle" class="fill-emerald-900 dark:fill-emerald-200 font-mono font-bold" style="font-size:11px;">SHRINCS</text>
+              <rect x="140" y="314" width="24" height="24" class="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5" />
+              <text x="152" y="330" text-anchor="middle" class="fill-slate-800 dark:fill-slate-200 font-mono font-bold" style="font-size:12px;">+</text>
+              <rect x="164" y="314" width="64" height="24" class="fill-amber-100/80 dark:fill-amber-500/20 stroke-amber-600 dark:stroke-amber-400" stroke-width="1.5" />
+              <text x="196" y="330" text-anchor="middle" class="fill-amber-900 dark:fill-amber-200 font-mono font-bold" style="font-size:11px;">P-521</text>
+              <rect x="228" y="314" width="24" height="24" class="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5" />
+              <text x="240" y="330" text-anchor="middle" class="fill-slate-800 dark:fill-slate-200 font-mono font-bold" style="font-size:12px;">+</text>
+              <path d="M252 314 H342 A12 12 0 0 1 342 338 H252 Z" class="fill-amber-100/80 dark:fill-amber-500/20 stroke-amber-600 dark:stroke-amber-400" stroke-width="1.5" />
+              <text x="302" y="330" text-anchor="middle" class="fill-amber-900 dark:fill-amber-200 font-mono font-bold" style="font-size:11px;">secp256k1</text>
 
-              <text x="562" y="266" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" style="font-size:11px;">or</text>
+              <text x="56" y="354" class="fill-slate-500 dark:fill-slate-400" style="font-size:9.5px;">hybrids: all signatures must verify</text>
 
-              <!-- Hybrid pill: P-521 + SHRINCS -->
-              <path d="M588 250 H644 V274 H588 A12 12 0 0 1 588 250 Z" class="fill-amber-100/80 dark:fill-amber-500/20 stroke-amber-600 dark:stroke-amber-400" stroke-width="1.5" />
-              <text x="611" y="266" text-anchor="middle" class="fill-amber-900 dark:fill-amber-200 font-mono font-bold" style="font-size:11px;">P-521</text>
-              <rect x="644" y="250" width="24" height="24" class="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5" />
-              <text x="656" y="266" text-anchor="middle" class="fill-slate-800 dark:fill-slate-200 font-mono font-bold" style="font-size:12px;">+</text>
-              <path d="M668 250 H750 A12 12 0 0 1 750 274 H668 Z" class="fill-emerald-100/80 dark:fill-emerald-500/20 stroke-emerald-600 dark:stroke-emerald-400" stroke-width="1.5" />
-              <text x="714" y="266" text-anchor="middle" class="fill-emerald-900 dark:fill-emerald-200 font-mono font-bold" style="font-size:11px;">SHRINCS</text>
-              <text x="669" y="286" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" style="font-size:9.5px;">hybrid: both signatures must verify</text>
+              <line x1="32" y1="364" x2="404" y2="364" class="stroke-emerald-300/80 dark:stroke-emerald-500/30" stroke-width="1" />
+              <text x="32" y="381" class="fill-emerald-800 dark:fill-emerald-300 font-bold" style="font-size:11.5px;">Unaffected by the tripwire</text>
+              <text x="32" y="395" class="fill-slate-600 dark:fill-slate-400" style="font-size:10.5px;">Every tree/wallet must carry a PQC leaf for recovery.</text>
 
-              <line x1="460" y1="294" x2="828" y2="294" class="stroke-emerald-300/80 dark:stroke-emerald-500/30" stroke-width="1" />
-              <text x="460" y="311" class="fill-emerald-800 dark:fill-emerald-300 font-bold" style="font-size:11.5px;">Unaffected by the tripwire</text>
-              <text x="460" y="326" class="fill-slate-600 dark:fill-slate-400" style="font-size:10.5px;">Every tree/wallet must carry a PQC leaf for recovery.</text>
+              <!-- Leaf version (b): ECC leaves -->
+              <rect x="440" y="198" width="404" height="208" rx="12" class="fill-amber-50/50 dark:fill-amber-500/10 stroke-amber-500" stroke-width="1.8" stroke-dasharray="6 4" />
+              <text x="456" y="222" class="fill-slate-950 dark:fill-white font-bold" style="font-size:13px;">Leaf version (b)</text>
+              <rect x="740" y="208" width="88" height="20" rx="10" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700" stroke-width="1.2" />
+              <text x="784" y="222" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 font-semibold" style="font-size:10px;">ECC leaves</text>
+
+              <text x="456" y="242" class="fill-slate-600 dark:fill-slate-400" style="font-size:10.5px;">Checksig opcodes use only:</text>
+
+              <!-- Option 1: P-521 -->
+              <rect x="480" y="250" width="72" height="24" rx="12" class="fill-amber-100/80 dark:fill-amber-500/20 stroke-amber-600 dark:stroke-amber-400" stroke-width="1.5" />
+              <text x="516" y="266" text-anchor="middle" class="fill-amber-900 dark:fill-amber-200 font-mono font-bold" style="font-size:11px;">P-521</text>
+              <text x="560" y="266" class="fill-slate-500 dark:fill-slate-400 font-mono" style="font-size:10px;">(secp521r1)</text>
+
+              <!-- Option 2: P-521 + secp256k1 -->
+              <text x="456" y="298" class="fill-slate-500 dark:fill-slate-400" style="font-size:11px;">or</text>
+              <path d="M492 282 H552 V306 H492 A12 12 0 0 1 492 282 Z" class="fill-amber-100/80 dark:fill-amber-500/20 stroke-amber-600 dark:stroke-amber-400" stroke-width="1.5" />
+              <text x="516" y="298" text-anchor="middle" class="fill-amber-900 dark:fill-amber-200 font-mono font-bold" style="font-size:11px;">P-521</text>
+              <rect x="552" y="282" width="24" height="24" class="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5" />
+              <text x="564" y="298" text-anchor="middle" class="fill-slate-800 dark:fill-slate-200 font-mono font-bold" style="font-size:12px;">+</text>
+              <path d="M576 282 H666 A12 12 0 0 1 666 306 H576 Z" class="fill-amber-100/80 dark:fill-amber-500/20 stroke-amber-600 dark:stroke-amber-400" stroke-width="1.5" />
+              <text x="626" y="298" text-anchor="middle" class="fill-amber-900 dark:fill-amber-200 font-mono font-bold" style="font-size:11px;">secp256k1</text>
+
+              <text x="480" y="324" class="fill-slate-500 dark:fill-slate-400" style="font-size:9.5px;">hybrid: both signatures must verify</text>
+              <text x="480" y="340" class="fill-slate-500 dark:fill-slate-400" style="font-size:9.5px;">No standalone secp256k1 spending path.</text>
+
+              <line x1="456" y1="364" x2="828" y2="364" class="stroke-amber-300/80 dark:stroke-amber-500/30" stroke-width="1" />
+              <text x="456" y="381" class="fill-amber-800 dark:fill-amber-300 font-bold" style="font-size:11.5px;">May be disabled in the future</text>
+              <text x="456" y="395" class="fill-slate-600 dark:fill-slate-400" style="font-size:10.5px;">Tripwire on a P-521 NUMS point (or later soft fork).</text>
+
+              <!-- Legend & Footnote -->
+              <rect x="16" y="419" width="12" height="12" rx="3" class="fill-amber-100/80 dark:fill-amber-500/20 stroke-amber-600 dark:stroke-amber-400" stroke-width="1.5" />
+              <text x="34" y="429" class="fill-slate-600 dark:fill-slate-400" style="font-size:10px;">elliptic curve</text>
+              <rect x="116" y="419" width="12" height="12" rx="3" class="fill-emerald-100/80 dark:fill-emerald-500/20 stroke-emerald-600 dark:stroke-emerald-400" stroke-width="1.5" />
+              <text x="134" y="429" class="fill-slate-600 dark:fill-slate-400" style="font-size:10px;">hash-based</text>
+              <text x="844" y="429" text-anchor="end" class="fill-slate-500 dark:fill-slate-400" style="font-size:10px;">Other trees can have more or fewer leaves, each of either version.</text>
             </svg>
           </div>
 
